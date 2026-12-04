@@ -18,7 +18,8 @@
     --hair: #c9cfd5; --hair-soft: #dde1e5;
     --s1: #dde1e5; --s2: #7fa7cf; --s3: #4a7aa6; --s4: #2d4a66;
     --primary: #2d4a66; --primary-hover: #213a52; --link: #2d4a66;
-    --fault: #c0392b; --staged: #fff3cf; --staged-edge: #b8902a; --good: #2d6a4f;
+    --fault: #c0392b; --staged: #fff3cf; --staged-edge: #b8902a; --good: #2d6a4f; --good-wash: #e6f2ec;
+    --plate: #23405c; --plate-ink: #f4f7fa; --plate-muted: #c3d3e3; --band: #e8eff6;
     --display: "Archivo", system-ui, -apple-system, sans-serif;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
@@ -29,7 +30,8 @@
       --hair: #343b43; --hair-soft: #2a3037;
       --s1: #3a434d; --s2: #7fa7cf; --s3: #4a7aa6; --s4: #2d4a66;
       --primary: #3d6a94; --primary-hover: #345d84; --link: #9cc0e6;
-      --fault: #e0675a; --staged: #3a3220; --staged-edge: #b8902a; --good: #6fbf98;
+      --fault: #e0675a; --staged: #3a3220; --staged-edge: #b8902a; --good: #6fbf98; --good-wash: #18291f;
+      --plate: #1c3248; --plate-ink: #f4f7fa; --plate-muted: #b3c6d9; --band: #1a2129;
     }
   }
   * { box-sizing: border-box; }
@@ -60,6 +62,17 @@
   .btn svg { width: 18px; height: 18px; }
   .btn.small { padding: 9px 14px; font-size: 14px; }
 
+  /* Hero: a deep survey-blue plate, the page's one large field of colour */
+  .plate { background: var(--plate); color: var(--plate-ink); }
+  .plate .lede { color: var(--plate-muted); }
+  .plate .meta { color: var(--plate-muted); }
+  .plate .btn { background: #fff; color: var(--s4); }
+  .plate .btn:hover { background: #dde7f1; }
+  .plate :focus-visible { outline-color: #fff; }
+  .plate .chart { border-color: transparent; color: var(--ink); }
+  .plate + .strata i:nth-child(1) { background: var(--s4); } .plate + .strata i:nth-child(2) { background: var(--s3); }
+  .plate + .strata i:nth-child(3) { background: var(--s2); } .plate + .strata i:nth-child(4) { background: var(--s1); }
+  .plate + .strata { grid-template-rows: 18px 14px 10px 6px; }
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding-block: 72px 64px; }
   h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
@@ -119,6 +132,13 @@
   .col li { padding: 9px 0; border-top: 1px solid var(--hair-soft); font-size: 15.5px; line-height: 1.5; }
   .col li:first-child { border-top: 0; padding-top: 0; }
   .same h3 { color: var(--ink-2); } .better h3 { color: var(--good); } .missing h3 { color: var(--muted); }
+  .col.better { background: var(--good-wash); }
+  .better li { position: relative; padding-left: 26px; }
+  .better li::before { content: ""; position: absolute; left: 0; top: 13px; width: 15px; height: 15px; background: var(--good);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .better li:first-child::before { top: 4px; }
+  .tabs button[aria-selected="true"] { border-bottom-color: var(--s3); }
   .missing li { color: var(--ink-2); }
   .panel-foot { grid-column: 1 / -1; padding: 14px 28px; border-top: 1px solid var(--hair-soft); font-size: 14px; color: var(--muted); }
 
@@ -138,13 +158,16 @@
   figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
   /* Comparison table */
+  #compare { background: var(--band); }
+  section#compare + section { border-top: 0; }
   .table-wrap { margin-top: 44px; overflow-x: auto; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
   table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 15px; }
   th, td { text-align: left; padding: 15px 18px; border-top: 1px solid var(--hair-soft); vertical-align: top; }
   thead th { border-top: 0; font: 700 16px/1.2 var(--display); font-stretch: 100%; background: var(--sheet); }
   tbody th { font-weight: 600; color: var(--ink-2); width: 17%; }
   td.us, thead th.us { background: color-mix(in srgb, var(--s2) 14%, var(--paper)); }
-  thead th.us { background: color-mix(in srgb, var(--s2) 24%, var(--sheet)); box-shadow: inset 0 3px 0 var(--s4); }
+  thead th.us { background: var(--s4); color: #fff; }
+  td.us .tick { display: inline-block; width: 15px; height: 15px; margin-right: 3px; vertical-align: -2px; color: var(--good); }
   td.us { color: var(--ink); font-weight: 600; }
   td .num { font-size: 14.5px; }
   .swipe { display: none; margin: 24px 0 -28px; font-size: 14px; color: var(--muted); }
@@ -236,7 +259,7 @@
 </header>
 
 <main id="top">
-  <div class="wrap hero">
+  <div class="plate"><div class="wrap hero">
     <div>
       <h1>The SQL client you don't pay for.</h1>
       <p class="lede">Postgres, MySQL, MariaDB, SQL Server and SQLite. No account, no subscription, no tab limit. Just a small Mac app that does the daily work.</p>
@@ -257,7 +280,7 @@
       </ul>
       <p class="note">Latest Apple silicon installers from each vendor, measured on 3 December 2026. DataGrip 2026.3, DBeaver Community, TablePlus build 854.</p>
     </figure>
-  </div>
+  </div></div>
 
   <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
@@ -404,11 +427,11 @@
         <table>
           <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Detail</span></th><th scope="col" class="us">Quarry Studio</th><th scope="col">DataGrip</th><th scope="col">TablePlus</th><th scope="col">DBeaver Community</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Price</th><td class="us">Free</td><td>Free for non-commercial use. Paid subscription for work.</td><td>Free trial. Licence from <span class="num">$99</span>, one year of updates.</td><td>Free</td></tr>
-            <tr><th scope="row">Limits when free</th><td class="us">None</td><td>Non-commercial use only</td><td><span class="num">2</span> tabs, <span class="num">2</span> windows, <span class="num">2</span> advanced filters</td><td>None</td></tr>
-            <tr><th scope="row">Account to start</th><td class="us">No</td><td>JetBrains account</td><td>No</td><td>No</td></tr>
-            <tr><th scope="row">Download, Apple silicon</th><td class="us"><span class="num">7.6 MB</span></td><td><span class="num">1,186 MB</span></td><td><span class="num">165 MB</span></td><td><span class="num">126 MB</span></td></tr>
-            <tr><th scope="row">Built on</th><td class="us">Rust and the system WebKit</td><td>Java (JetBrains Runtime)</td><td>Native macOS</td><td>Java (Eclipse)</td></tr>
+            <tr><th scope="row">Price</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> Free</td><td>Free for non-commercial use. Paid subscription for work.</td><td>Free trial. Licence from <span class="num">$99</span>, one year of updates.</td><td>Free</td></tr>
+            <tr><th scope="row">Limits when free</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> None</td><td>Non-commercial use only</td><td><span class="num">2</span> tabs, <span class="num">2</span> windows, <span class="num">2</span> advanced filters</td><td>None</td></tr>
+            <tr><th scope="row">Account to start</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> No</td><td>JetBrains account</td><td>No</td><td>No</td></tr>
+            <tr><th scope="row">Download, Apple silicon</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> <span class="num">7.6 MB</span></td><td><span class="num">1,186 MB</span></td><td><span class="num">165 MB</span></td><td><span class="num">126 MB</span></td></tr>
+            <tr><th scope="row">Built on</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> Rust and the system WebKit</td><td>Java (JetBrains Runtime)</td><td>Native macOS</td><td>Java (Eclipse)</td></tr>
             <tr><th scope="row">Runs on</th><td class="us">macOS, Apple silicon</td><td>macOS, Windows, Linux</td><td>macOS, Windows, Linux, iOS</td><td>macOS, Windows, Linux</td></tr>
             <tr><th scope="row">Databases</th><td class="us">Postgres, MySQL, MariaDB, SQL Server, SQLite</td><td>Dozens, including Oracle, Snowflake, BigQuery</td><td>Dozens, including Redis and MongoDB</td><td>Dozens through JDBC</td></tr>
           </tbody>
