@@ -4,87 +4,502 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quarry Studio · a free SQL client for Mac</title>
-<meta name="description" content="A free desktop SQL client for Postgres, MySQL, MariaDB, SQL Server and SQLite.">
+<meta name="description" content="A free SQL client for Mac: Postgres, MySQL, MariaDB, SQL Server and SQLite. No account, no subscription, no tab limit. 7.6 MB.">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2");
+    font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  }
   :root {
-    --ground: #f2f4f5; --paper: #ffffff; --ink: #22262b; --ink-2: #4a525b; --muted: #5d6670;
-    --hair: #c9cfd5; --primary: #2d4a66; --primary-hover: #243d55; --fault: #c0392b;
+    --ground: #f2f4f5; --paper: #ffffff; --sheet: #e6e9ec; --ink: #22262b; --ink-2: #4a525b; --muted: #5d6670;
+    --hair: #c9cfd5; --hair-soft: #dde1e5;
+    --s1: #dde1e5; --s2: #7fa7cf; --s3: #4a7aa6; --s4: #2d4a66;
+    --primary: #2d4a66; --primary-hover: #213a52; --link: #2d4a66;
+    --fault: #c0392b; --staged: #fff3cf; --staged-edge: #b8902a; --good: #2d6a4f;
+    --display: "Archivo", system-ui, -apple-system, sans-serif;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --ground: #16191d; --paper: #1b1f24; --ink: #e3e6e9; --ink-2: #b9c0c7; --muted: #8c96a1;
-      --hair: #343b43; --primary: #4a7aa6; --primary-hover: #5a8ab6; }
+    :root {
+      --ground: #16191d; --paper: #1b1f24; --sheet: #1f2328; --ink: #e3e6e9; --ink-2: #b9c0c7; --muted: #949ea8;
+      --hair: #343b43; --hair-soft: #2a3037;
+      --s1: #3a434d; --s2: #7fa7cf; --s3: #4a7aa6; --s4: #2d4a66;
+      --primary: #3d6a94; --primary-hover: #345d84; --link: #9cc0e6;
+      --fault: #e0675a; --staged: #3a3220; --staged-edge: #b8902a; --good: #6fbf98;
+    }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 var(--sans); }
-  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
-  header { display: flex; gap: 24px; align-items: center; }
-  header img { width: 96px; height: 96px; flex: none; }
-  h1 { font-size: 40px; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
-  .lede { margin: 6px 0 0; font-size: 19px; color: var(--ink-2); }
-  .get { margin: 40px 0 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .button { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600;
-    padding: 12px 22px; border-radius: 4px; }
-  .button:hover { background: var(--primary-hover); }
-  .button:focus-visible, a:focus-visible { outline: 2px solid var(--fault); outline-offset: 2px; }
-  .req { color: var(--muted); font-size: 14px; }
-  h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 48px 0 12px;
-    padding-top: 16px; border-top: 1px solid var(--hair); }
-  ol, ul { margin: 0; padding-left: 22px; }
-  li { margin: 6px 0; }
-  code { font: 14px var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 3px; padding: 1px 5px; }
-  pre { font: 14px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 4px;
-    padding: 12px 14px; overflow-x: auto; }
-  .engines { font-family: var(--mono); font-size: 15px; color: var(--ink-2); }
-  a { color: var(--primary); }
-  footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
-  @media (max-width: 520px) { header { flex-direction: column; align-items: flex-start; } h1 { font-size: 32px; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--s2); color: #10151a; }
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--s3); outline-offset: 3px; border-radius: 2px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* Bar */
+  .bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--ground) 92%, transparent);
+    border-bottom: 1px solid var(--hair-soft); backdrop-filter: saturate(1.4) blur(8px); }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
+    font: 700 18px/1 var(--display); font-stretch: 112%; }
+  .brand img { width: 28px; height: 28px; }
+  .bar nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+  .bar nav a { color: var(--ink-2); text-decoration: none; }
+  .bar nav a:hover { color: var(--ink); text-decoration: underline; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: #fff; text-decoration: none;
+    font: 600 16px/1 var(--sans); padding: 14px 22px; border-radius: 4px; transition: background .2s; }
+  .btn:hover { background: var(--primary-hover); text-decoration: none; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.small { padding: 9px 14px; font-size: 14px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding-block: 72px 64px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(44px, 6vw, 76px); line-height: .98; font-weight: 800; font-stretch: 88%; letter-spacing: -0.012em; word-spacing: 0.04em; }
+  .lede { font-size: 20px; color: var(--ink-2); margin: 22px 0 32px; max-width: 40ch; }
+  .meta { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .chart { background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 26px 28px 20px; }
+  .chart h2 { font-size: 23px; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+  .chart p.sub { margin: 4px 0 18px; font-size: 14px; color: var(--muted); }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .bars li { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 14px; font-size: 15px; }
+  .bars .track { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .bars .fill { height: 22px; background: var(--s3); border-radius: 0 2px 2px 0; flex: none;
+    transition: background .35s cubic-bezier(.16,1,.3,1), opacity .35s; }
+  .bars .val { font: 14px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+  .bars li.us .fill { background: var(--fault); min-width: 4px; }
+  .bars li.us .who { font-weight: 700; }
+  .bars li.us .val { color: var(--ink); font-weight: 700; }
+  .bars[data-focus] li:not(.us):not(.on) .fill { opacity: .35; }
+  .chart .note { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--hair-soft); font-size: 13px; color: var(--muted); }
+
+  /* Strata divider, from the logo's bands */
+  .strata { display: grid; grid-template-rows: 6px 10px 14px 18px; }
+  .strata i:nth-child(1) { background: var(--s1); } .strata i:nth-child(2) { background: var(--s2); }
+  .strata i:nth-child(3) { background: var(--s3); } .strata i:nth-child(4) { background: var(--s4); }
+
+  section { padding: 96px 0; }
+  section + section { border-top: 1px solid var(--hair-soft); }
+  h2.title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 750; font-stretch: 92%; letter-spacing: -0.008em; word-spacing: 0.04em; max-width: 22ch; }
+  .intro { color: var(--ink-2); font-size: 19px; max-width: 62ch; margin: 18px 0 0; }
+
+  /* Annotated screenshot */
+  .shot { margin: 48px 0 0; }
+  .frame { position: relative; border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; background: var(--paper); }
+  .pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--s4); color: #fff;
+    font: 700 15px/30px var(--display); text-align: center; box-shadow: 0 0 0 3px var(--paper); }
+  .legend { list-style: none; counter-reset: pin; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 28px 0 0; padding: 0; }
+  .legend li { counter-increment: pin; position: relative; padding-left: 42px; font-size: 15px; color: var(--ink-2); }
+  .legend li::before { content: counter(pin); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--s4); color: var(--ink); font: 700 14px/24px var(--display); text-align: center; }
+  .legend strong { display: block; color: var(--ink); font-weight: 650; margin-bottom: 2px; }
+
+  /* Switching guide */
+  .tabs { display: flex; gap: 0; margin: 40px 0 0; border-bottom: 1px solid var(--hair); }
+  .tabs button { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    padding: 12px 22px 14px; font: 700 18px/1 var(--display); font-stretch: 100%; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--hair); border-top: 0; background: var(--paper);
+    border-radius: 0 0 4px 4px; }
+  .panel[hidden] { display: none; }
+  .col { padding: 26px 28px 30px; }
+  .col + .col { border-left: 1px solid var(--hair-soft); }
+  .col h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; font-stretch: 100%; margin-bottom: 14px; }
+  .col h3 svg { width: 20px; height: 20px; flex: none; }
+  .col ul { margin: 0; padding: 0; list-style: none; }
+  .col li { padding: 9px 0; border-top: 1px solid var(--hair-soft); font-size: 15.5px; line-height: 1.5; }
+  .col li:first-child { border-top: 0; padding-top: 0; }
+  .same h3 { color: var(--ink-2); } .better h3 { color: var(--good); } .missing h3 { color: var(--muted); }
+  .missing li { color: var(--ink-2); }
+  .panel-foot { grid-column: 1 / -1; padding: 14px 28px; border-top: 1px solid var(--hair-soft); font-size: 14px; color: var(--muted); }
+
+  /* Edit flow */
+  .flow-grid { display: grid; gap: 40px; margin-top: 48px; }
+  .flow { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .flow::before { content: ""; position: absolute; left: 16px; right: 16px; top: 15px; height: 2px; background: var(--s2); }
+  .flow li { position: relative; padding: 50px 0 0; }
+  .flow .dot { position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--paper);
+    border: 2px solid var(--s3); display: grid; place-items: center; }
+  .flow .dot svg { width: 16px; height: 16px; color: var(--s3); }
+  .flow li.prod .dot { border-color: var(--s4); background: var(--s4); } .flow li.prod .dot svg { color: #fff; }
+  .flow h3 { font-size: 18px; font-weight: 700; font-stretch: 100%; }
+  .flow p { margin: 4px 0 0; font-size: 15.5px; color: var(--ink-2); }
+  .flow code { font: 13.5px var(--mono); background: var(--staged); border: 1px solid var(--staged-edge); padding: 1px 6px; border-radius: 3px; color: var(--ink); }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+  /* Comparison table */
+  .table-wrap { margin-top: 44px; overflow-x: auto; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 15px; }
+  th, td { text-align: left; padding: 15px 18px; border-top: 1px solid var(--hair-soft); vertical-align: top; }
+  thead th { border-top: 0; font: 700 16px/1.2 var(--display); font-stretch: 100%; background: var(--sheet); }
+  tbody th { font-weight: 600; color: var(--ink-2); width: 17%; }
+  td.us, thead th.us { background: color-mix(in srgb, var(--s2) 14%, var(--paper)); }
+  thead th.us { background: color-mix(in srgb, var(--s2) 24%, var(--sheet)); box-shadow: inset 0 3px 0 var(--s4); }
+  td.us { color: var(--ink); font-weight: 600; }
+  td .num { font-size: 14.5px; }
+  .swipe { display: none; margin: 24px 0 -28px; font-size: 14px; color: var(--muted); }
+  .sources { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); max-width: 90ch; }
+
+  /* Gallery */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+  .pair { align-items: start; }
+  .pair h3 { font-size: 20px; font-weight: 700; font-stretch: 100%; margin: 0 0 4px; }
+  .pair p { margin: 0 0 20px; color: var(--ink-2); font-size: 15.5px; }
+
+  /* First launch */
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 44px 0 0; padding: 0;
+    border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
+  .steps li { counter-increment: s; padding: 26px 28px 28px; }
+  .steps li + li { border-left: 1px solid var(--hair-soft); }
+  .steps li::before { content: counter(s); display: block; font: 800 44px/1 var(--display); font-stretch: 80%; color: var(--s3); margin-bottom: 12px; }
+  .steps h3 { font-size: 18px; font-weight: 700; font-stretch: 100%; }
+  .steps p { margin: 6px 0 0; font-size: 15.5px; color: var(--ink-2); }
+  .term { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; align-items: baseline; }
+  .term p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+  pre { margin: 0; font: 14px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 12px 16px; overflow-x: auto; }
+
+  /* Close */
+  .close { background: var(--s4); color: #eef3f8; padding: 88px 0; }
+  .close .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  .close h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.02; font-weight: 800; font-stretch: 88%; letter-spacing: -0.01em; word-spacing: 0.04em; max-width: 16ch; }
+  .close p { margin: 12px 0 0; color: #c9d7e5; }
+  .close .btn { background: #fff; color: var(--s4); font-size: 17px; padding: 16px 26px; }
+  .close .btn:hover { background: #dde7f1; }
+  .close a.plain { color: #c9d7e5; }
+  footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+
+  @media (max-width: 980px) {
+    .hero, .flow-grid { grid-template-columns: 1fr; gap: 44px; }
+    .legend { grid-template-columns: 1fr 1fr; }
+    .pair { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .bar nav { display: none; }
+    .bar .btn.small { margin-left: auto; }
+    .hero { padding-block: 44px 48px; }
+    section { padding: 68px 0; }
+    .pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; line-height: 22px; box-shadow: 0 0 0 2px var(--paper); }
+    .legend { grid-template-columns: 1fr; gap: 16px; }
+    .tabs button { padding: 12px 14px 14px; font-size: 16px; }
+    .panel { grid-template-columns: 1fr; }
+    .col + .col { border-left: 0; border-top: 1px solid var(--hair-soft); }
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-left: 0; border-top: 1px solid var(--hair-soft); }
+    .term { grid-template-columns: 1fr; }
+    .bars li { grid-template-columns: 76px 1fr; }
+    .flow { grid-template-columns: 1fr; gap: 22px; }
+    .flow::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
+    .flow li { padding: 0 0 0 52px; }
+    .swipe { display: block; }
+    tbody th, thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 0 var(--hair); }
+    thead th:first-child { background: var(--sheet); }
+    tbody th { width: 110px; min-width: 110px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="logo.svg" alt="">
-    <div>
-      <h1>Quarry Studio</h1>
-      <p class="lede">A free SQL client for the Mac. Connect, query, edit rows, export.</p>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></symbol>
+  <symbol id="i-same" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7.5h12M4 12.5h12"/></symbol>
+  <symbol id="i-better" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
+  <symbol id="i-missing" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="3 2.6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l3 3L7 16H4v-3z"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l7-3.5L17 7l-7 3.5z"/><path d="M3 11l7 3.5 7-3.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V3.5M5 4h9l-2 3.5 2 3.5H5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></symbol>
+</svg>
 
-  <div class="get">
-    <a class="button" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg">Download for Mac</a>
-    <span class="req">Apple silicon (M1 or later) · free · <a href="https://github.com/MrHenryD/quarry-studio-releases/releases">all releases</a></span>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.svg" alt="">Quarry Studio</a>
+    <nav aria-label="Page">
+      <a href="#switching">Switching</a>
+      <a href="#compare">Compare</a>
+      <a href="#first-launch">First launch</a>
+      <a href="https://github.com/MrHenryD/quarry-studio-releases/releases">Releases</a>
+    </nav>
+    <a class="btn small" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>The SQL client you don't pay for.</h1>
+      <p class="lede">Postgres, MySQL, MariaDB, SQL Server and SQLite. No account, no subscription, no tab limit. Just a small Mac app that does the daily work.</p>
+      <a class="btn" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg">
+        <svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac
+      </a>
+      <p class="meta">Version 0.1.0 · <span class="num">7.6 MB</span> · macOS on Apple silicon (M1 or later)</p>
+    </div>
+
+    <figure class="chart" aria-labelledby="chart-title">
+      <h2 id="chart-title">Download size, Mac on Apple silicon</h2>
+      <p class="sub">The file you download before you can run a query.</p>
+      <ul class="bars" id="bars">
+        <li class="us"><span class="who">Quarry</span><span class="track"><span class="fill" style="width:0.64%"></span><span class="val">7.6 MB</span></span></li>
+        <li data-tool="dbeaver"><span class="who">DBeaver</span><span class="track"><span class="fill" style="width:10.6%"></span><span class="val">126 MB</span></span></li>
+        <li data-tool="tableplus"><span class="who">TablePlus</span><span class="track"><span class="fill" style="width:13.9%"></span><span class="val">165 MB</span></span></li>
+        <li data-tool="datagrip"><span class="who">DataGrip</span><span class="track"><span class="fill" style="width:72%"></span><span class="val">1,186 MB</span></span></li>
+      </ul>
+      <p class="note">Latest Apple silicon installers from each vendor, measured on 3 December 2026. DataGrip 2026.3, DBeaver Community, TablePlus build 854.</p>
+    </figure>
   </div>
 
-  <h2>Databases</h2>
-  <p class="engines">Postgres · MySQL · MariaDB · SQL&nbsp;Server · SQLite</p>
-  <p>Servers that speak the same protocol, such as Supabase, Neon, CockroachDB, PlanetScale, TiDB and Azure SQL, should connect through the matching engine. They haven't been tested yet.</p>
+  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>SQL editor with autocomplete for tables and columns. Run the statement at the cursor with ⌘↵.</li>
-    <li>Results grid with sorting and paging. Edit cells, add and delete rows, preview the SQL, then commit.</li>
-    <li>Connections marked production ask before every write. Read-only connections refuse writes.</li>
-    <li>SSH tunnels with your SSH agent, a key file or a password.</li>
-    <li>⌘K to jump to any table, connection or action.</li>
-    <li>Export a full result to CSV or JSON. Query history you can search.</li>
-    <li>Passwords stay in your macOS Keychain.</li>
-  </ul>
+  <section id="switching" aria-labelledby="switch-title">
+    <div class="wrap">
+      <h2 class="title" id="switch-title">Coming from another client?</h2>
+      <p class="intro">What stays the same, what gets better, and what Quarry Studio doesn't do yet. Pick the one you use now.</p>
 
-  <h2>Opening it the first time</h2>
-  <p>Quarry Studio is not notarized by Apple yet, so macOS asks before the first launch.</p>
-  <ol>
-    <li>Open the downloaded file and drag Quarry Studio into Applications.</li>
-    <li>Open Quarry Studio. macOS says it can't check the app. Click <strong>Done</strong>.</li>
-    <li>Go to System Settings, then Privacy &amp; Security. Scroll down and click <strong>Open Anyway</strong> next to Quarry Studio.</li>
-  </ol>
-  <p>You only do this once. If you prefer Terminal, this does the same:</p>
-  <pre>xattr -dr com.apple.quarantine "/Applications/Quarry Studio.app"</pre>
-  <p>The first time a saved connection opens, macOS asks whether Quarry Studio may use your Keychain. Click <strong>Always Allow</strong>.</p>
+      <div class="tabs" role="tablist" aria-label="Your current SQL client">
+        <button role="tab" id="t-datagrip" aria-controls="p-datagrip" aria-selected="true" data-tool="datagrip">DataGrip</button>
+        <button role="tab" id="t-tableplus" aria-controls="p-tableplus" aria-selected="false" tabindex="-1" data-tool="tableplus">TablePlus</button>
+        <button role="tab" id="t-dbeaver" aria-controls="p-dbeaver" aria-selected="false" tabindex="-1" data-tool="dbeaver">DBeaver</button>
+      </div>
 
-  <footer>Free to use. Report a problem in <a href="https://github.com/MrHenryD/quarry-studio-releases/issues">issues</a>.</footer>
+      <div class="panel" role="tabpanel" id="p-datagrip" aria-labelledby="t-datagrip">
+        <div class="col same"><h3><svg aria-hidden="true"><use href="#i-same"/></svg>Works the same</h3><ul>
+          <li><span class="num">⌘↵</span> runs the statement at the cursor</li>
+          <li>Autocomplete for tables, columns and aliases</li>
+          <li>Edit cells in the grid, then commit</li>
+          <li>SSH tunnels and TLS settings per connection</li>
+          <li>Explain, query history, CSV and JSON export</li>
+        </ul></div>
+        <div class="col better"><h3><svg aria-hidden="true"><use href="#i-better"/></svg>Better in Quarry</h3><ul>
+          <li>Free for work too. No JetBrains account, licence or subscription.</li>
+          <li>A <span class="num">7.6 MB</span> download instead of <span class="num">1,186 MB</span>. No Java runtime.</li>
+          <li>Every grid change is shown as SQL before you commit.</li>
+          <li>Production connections ask before every write.</li>
+        </ul></div>
+        <div class="col missing"><h3><svg aria-hidden="true"><use href="#i-missing"/></svg>Not in Quarry yet</h3><ul>
+          <li>Oracle, Snowflake, BigQuery, ClickHouse and the many other engines DataGrip reads</li>
+          <li>ER diagrams, schema compare and refactoring</li>
+          <li>AI assistant</li>
+          <li>Windows, Linux and Intel Macs</li>
+        </ul></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-tableplus" aria-labelledby="t-tableplus" hidden>
+        <div class="col same"><h3><svg aria-hidden="true"><use href="#i-same"/></svg>Works the same</h3><ul>
+          <li>A small, fast Mac app, not a Java one</li>
+          <li>Edit, add and delete rows, review the SQL, then commit</li>
+          <li>Production connections are marked and guarded</li>
+          <li>SSH tunnels, with passwords in the macOS Keychain</li>
+        </ul></div>
+        <div class="col better"><h3><svg aria-hidden="true"><use href="#i-better"/></svg>Better in Quarry</h3><ul>
+          <li>Free with no limits. TablePlus's free trial stops at <span class="num">2</span> tabs, <span class="num">2</span> windows and <span class="num">2</span> advanced filters.</li>
+          <li>No licence to buy. TablePlus starts at <span class="num">$99</span> with one year of updates.</li>
+          <li>A <span class="num">7.6 MB</span> download instead of <span class="num">165 MB</span>.</li>
+        </ul></div>
+        <div class="col missing"><h3><svg aria-hidden="true"><use href="#i-missing"/></svg>Not in Quarry yet</h3><ul>
+          <li>Redis, MongoDB, Cassandra and the other engines TablePlus supports</li>
+          <li>Importing from CSV</li>
+          <li>Plugins</li>
+          <li>Windows, Linux, iOS and Intel Macs</li>
+        </ul></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-dbeaver" aria-labelledby="t-dbeaver" hidden>
+        <div class="col same"><h3><svg aria-hidden="true"><use href="#i-same"/></svg>Works the same</h3><ul>
+          <li>Free</li>
+          <li>Postgres, MySQL, MariaDB, SQL Server and SQLite</li>
+          <li>SSH tunnels and TLS settings</li>
+          <li>Grid editing, export, query history</li>
+        </ul></div>
+        <div class="col better"><h3><svg aria-hidden="true"><use href="#i-better"/></svg>Better in Quarry</h3><ul>
+          <li>A Mac app built in Rust, not an Eclipse application on Java</li>
+          <li>A <span class="num">7.6 MB</span> download instead of <span class="num">126 MB</span></li>
+          <li>Opens straight to your connections. No workspaces or perspectives to set up.</li>
+          <li><span class="num">⌘K</span> jumps to any table, connection or action</li>
+        </ul></div>
+        <div class="col missing"><h3><svg aria-hidden="true"><use href="#i-missing"/></svg>Not in Quarry yet</h3><ul>
+          <li>Oracle, DB2 and the long tail of JDBC drivers</li>
+          <li>ER diagrams and data compare</li>
+          <li>Importing data</li>
+          <li>Windows, Linux and Intel Macs</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="daily">
+    <div class="wrap">
+      <h2 class="title" id="daily">Everything you open a SQL client for, every day.</h2>
+      <p class="intro">Browse the schema, write the query, read the rows. Quarry Studio does the daily work well and leaves out the rest, so it opens fast and stays out of your way.</p>
+      <figure class="shot">
+        <div class="frame">
+          <picture>
+            <source srcset="img/editor-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/editor-light.webp" width="1600" height="950" alt="Quarry Studio with a Postgres connection open: the schema tree on the left, a SQL query with an autocomplete list offering the status column, and sixteen result rows below.">
+          </picture>
+          <span class="pin" style="left:19%;top:22.5%" aria-hidden="true">1</span>
+          <span class="pin" style="left:63%;top:17.8%" aria-hidden="true">2</span>
+          <span class="pin" style="left:68.5%;top:28.5%" aria-hidden="true">3</span>
+          <span class="pin" style="left:44%;top:54%" aria-hidden="true">4</span>
+        </div>
+        <ol class="legend">
+          <li><strong>Every connection, one tree</strong>Schemas and tables load fast, even with thousands of tables. Production connections wear a red mark.</li>
+          <li><strong>Run what's under the cursor</strong>Press <span class="num">⌘↵</span> to run the statement you're in. Cancel stops it on the server.</li>
+          <li><strong>Autocomplete that knows your schema</strong>Tables, columns and aliases from the database you're connected to.</li>
+          <li><strong>Results that page</strong><span class="num">500</span> rows at a time, up to <span class="num">50,000</span>. Sort, copy, export to CSV or JSON.</li>
+        </ol>
+        <figcaption>Sample data. Shown in your system's light or dark appearance.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="edit-title">
+    <div class="wrap">
+      <h2 class="title" id="edit-title">See the SQL before it touches your data.</h2>
+      <p class="intro">Fix a row in the grid and nothing happens until you say so. Every change is staged, written out as SQL, and committed in one transaction.</p>
+      <div class="flow-grid">
+        <figure>
+          <div class="frame">
+            <picture>
+              <source srcset="img/preview-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="img/preview-light.webp" width="2002" height="690" loading="lazy" alt="An orders table on a production connection with two staged changes. The SQL preview lists BEGIN, an INSERT, a DELETE and COMMIT, and the button reads Commit to production.">
+            </picture>
+          </div>
+          <figcaption>Two staged changes on a production connection, with the SQL that will run. Sample data.</figcaption>
+        </figure>
+        <ol class="flow">
+          <li><span class="dot"><svg aria-hidden="true"><use href="#i-edit"/></svg></span>
+            <h3>Edit, add or delete</h3><p>Change a cell, add a row, or pick rows by number and press Delete.</p></li>
+          <li><span class="dot"><svg aria-hidden="true"><use href="#i-stack"/></svg></span>
+            <h3>Staged, not saved</h3><p>Changed rows turn <code>yellow</code>. Revert drops them all.</p></li>
+          <li><span class="dot"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <h3>Read the SQL</h3><p>Preview SQL shows the exact <code>UPDATE</code>, <code>INSERT</code> and <code>DELETE</code> statements.</p></li>
+          <li class="prod"><span class="dot"><svg aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <h3>Production asks first</h3><p>On a production connection the button says Commit to production, and the SQL is always shown.</p></li>
+          <li><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h3>One transaction</h3><p>All of it commits together, or none of it does. The rows are read back so you see what was saved.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <section id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <h2 class="title" id="compare-title">Side by side.</h2>
+      <p class="intro">Facts only: what each one costs, what it asks of you, and what it weighs.</p>
+      <p class="swipe">Swipe the table sideways to see all four.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Detail</span></th><th scope="col" class="us">Quarry Studio</th><th scope="col">DataGrip</th><th scope="col">TablePlus</th><th scope="col">DBeaver Community</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td class="us">Free</td><td>Free for non-commercial use. Paid subscription for work.</td><td>Free trial. Licence from <span class="num">$99</span>, one year of updates.</td><td>Free</td></tr>
+            <tr><th scope="row">Limits when free</th><td class="us">None</td><td>Non-commercial use only</td><td><span class="num">2</span> tabs, <span class="num">2</span> windows, <span class="num">2</span> advanced filters</td><td>None</td></tr>
+            <tr><th scope="row">Account to start</th><td class="us">No</td><td>JetBrains account</td><td>No</td><td>No</td></tr>
+            <tr><th scope="row">Download, Apple silicon</th><td class="us"><span class="num">7.6 MB</span></td><td><span class="num">1,186 MB</span></td><td><span class="num">165 MB</span></td><td><span class="num">126 MB</span></td></tr>
+            <tr><th scope="row">Built on</th><td class="us">Rust and the system WebKit</td><td>Java (JetBrains Runtime)</td><td>Native macOS</td><td>Java (Eclipse)</td></tr>
+            <tr><th scope="row">Runs on</th><td class="us">macOS, Apple silicon</td><td>macOS, Windows, Linux</td><td>macOS, Windows, Linux, iOS</td><td>macOS, Windows, Linux</td></tr>
+            <tr><th scope="row">Databases</th><td class="us">Postgres, MySQL, MariaDB, SQL Server, SQLite</td><td>Dozens, including Oracle, Snowflake, BigQuery</td><td>Dozens, including Redis and MongoDB</td><td>Dozens through JDBC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sources">Sources: download sizes measured from each vendor's latest Apple silicon installer on 3 December 2026. TablePlus limits and price from <a href="https://tableplus.com/pricing">tableplus.com/pricing</a>. DataGrip's non-commercial licence from the <a href="https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/">JetBrains announcement</a>, October 2025. Prices change; check the vendor before you buy.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 class="title" id="more-title">Two more things you'll reach for daily.</h2>
+      <div class="pair">
+        <figure>
+          <h3>⌘K goes anywhere</h3>
+          <p>Type a few letters of any table, connection or action and press Return.</p>
+          <div class="frame"><picture>
+            <source srcset="img/palette-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/palette-light.webp" width="1284" height="436" loading="lazy" alt="The ⌘K box over the editor, with ref typed and refunds tables from two connections at the top of the list.">
+          </picture></div>
+        </figure>
+        <figure>
+          <h3>Reach databases behind a bastion</h3>
+          <p>SSH with your agent, a key file or a password. Only hosts you already trust in known_hosts are accepted.</p>
+          <div class="frame"><picture>
+            <source srcset="img/ssh-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/ssh-light.webp" width="1100" height="625" loading="lazy" alt="The connection form for a production Postgres database with Connect through SSH ticked and a bastion host filled in.">
+          </picture></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="first-launch" aria-labelledby="launch-title">
+    <div class="wrap">
+      <h2 class="title" id="launch-title">Opening it the first time.</h2>
+      <p class="intro">Quarry Studio isn't notarized by Apple yet, so macOS asks once before it opens. It takes a minute.</p>
+      <ol class="steps">
+        <li><h3>Drag it to Applications</h3><p>Open the downloaded file and drag Quarry Studio into the Applications folder.</p></li>
+        <li><h3>Open it, then click Done</h3><p>macOS says it can't check the app for malicious software. Click Done.</p></li>
+        <li><h3>Choose Open Anyway</h3><p>In System Settings, open Privacy &amp; Security, scroll down and click Open Anyway next to Quarry Studio.</p></li>
+      </ol>
+      <div class="term">
+        <p>Prefer Terminal? This does the same:</p>
+        <pre>xattr -dr com.apple.quarantine "/Applications/Quarry Studio.app"</pre>
+      </div>
+      <p class="intro" style="font-size:16px">When a saved connection first opens, macOS asks whether Quarry Studio may use your Keychain, where it keeps your passwords. Click Always Allow.</p>
+    </div>
+  </section>
 </main>
+
+<div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="close">
+  <div class="wrap">
+    <div>
+      <h2>Keep the subscription money.</h2>
+      <p>Version 0.1.0 · <span class="num">7.6 MB</span> · macOS on Apple silicon · <a class="plain" href="https://github.com/MrHenryD/quarry-studio-releases/releases">all releases</a></p>
+    </div>
+    <a class="btn" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <span>Quarry Studio is free to use.</span>
+    <span>Found a problem? <a href="https://github.com/MrHenryD/quarry-studio-releases/issues">Open an issue</a>.</span>
+  </div>
+</footer>
+
+<script>
+  // Coming-from tabs: arrow keys move between tabs; the chosen tool's bar stays lit in the size chart.
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const bars = document.getElementById("bars");
+  const pick = (t) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    bars.dataset.focus = t.dataset.tool;
+    bars.querySelectorAll("li[data-tool]").forEach((li) => li.classList.toggle("on", li.dataset.tool === t.dataset.tool));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      pick(n); n.focus(); e.preventDefault();
+    });
+  });
+</script>
 </body>
 </html>
