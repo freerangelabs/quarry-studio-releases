@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quarry Studio · a free SQL client for Mac</title>
-<meta name="description" content="A free SQL client for Mac: Postgres, MySQL, MariaDB, SQL Server and SQLite. No account, no subscription, no tab limit. 7.6 MB.">
-<meta name="color-scheme" content="light dark">
+<title>Quarry Studio: a free SQL client for Mac</title>
+<meta name="description" content="A free SQL client for macOS. Postgres, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, Cassandra, MongoDB and Redis. No account, no subscription, no tab limit. 10.6 MB.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e13">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -14,221 +15,237 @@
     font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
   }
   :root {
-    --ground: #f2f4f5; --paper: #ffffff; --sheet: #e6e9ec; --ink: #22262b; --ink-2: #4a525b; --muted: #5d6670;
-    --hair: #c9cfd5; --hair-soft: #dde1e5;
-    --s1: #dde1e5; --s2: #7fa7cf; --s3: #4a7aa6; --s4: #2d4a66;
-    --primary: #2d4a66; --primary-hover: #213a52; --link: #2d4a66;
-    --fault: #c0392b; --staged: #fff3cf; --staged-edge: #b8902a; --good: #2d6a4f; --good-wash: #e6f2ec;
-    --plate: #23405c; --plate-ink: #f4f7fa; --plate-muted: #c3d3e3; --band: #e8eff6;
+    --ground: #0a0e13;
+    --raised: #10161d;
+    --panel: #131a22;
+    --ink: #eef1f4;
+    --ink-2: #b6bfc9;
+    --ink-3: #8d98a4;
+    --line: rgb(255 255 255 / .08);
+    --line-2: rgb(255 255 255 / .14);
+    --deep: #2d4a66;
+    --survey: #4a7aa6;
+    --sky: #7fa7cf;
+    --chrome: #dde1e5;
+    --fault: #e0675a;
+    --staged: #e8c46a;
     --display: "Archivo", system-ui, -apple-system, sans-serif;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+    --wrap: 1180px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #16191d; --paper: #1b1f24; --sheet: #1f2328; --ink: #e3e6e9; --ink-2: #b9c0c7; --muted: #949ea8;
-      --hair: #343b43; --hair-soft: #2a3037;
-      --s1: #3a434d; --s2: #7fa7cf; --s3: #4a7aa6; --s4: #2d4a66;
-      --primary: #3d6a94; --primary-hover: #345d84; --link: #9cc0e6;
-      --fault: #e0675a; --staged: #3a3220; --staged-edge: #b8902a; --good: #6fbf98; --good-wash: #18291f;
-      --plate: #1c3248; --plate-ink: #f4f7fa; --plate-muted: #b3c6d9; --band: #1a2129;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--s2); color: #10151a; }
-  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--s3); outline-offset: 3px; border-radius: 2px; }
-  img { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--ground); scrollbar-color: #2a3542 var(--ground); }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: rgb(127 167 207 / .35); color: #fff; }
+  a { color: var(--sky); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: #a9c6e3; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; display: block; }
+  .num, code, pre, kbd { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .num { font-size: .92em; }
+  code { font-size: .88em; padding: 1px 6px; border-radius: 4px; background: rgb(232 196 106 / .14); color: var(--staged); }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 4.4vw, 54px); font-weight: 780; font-stretch: 82%; line-height: 1.02; letter-spacing: -.02em; }
+  h3 { font-size: 19px; font-weight: 700; line-height: 1.25; }
+  p { margin: 0; }
+  .lead { color: var(--ink-3); font-size: 19px; max-width: 58ch; margin-top: 18px; }
+  .lead strong { color: var(--ink); font-weight: 600; }
+  section { padding: 120px 0 0; }
+  .head { max-width: 760px; }
+  .center { text-align: center; margin-inline: auto; }
+  .center .lead { margin-inline: auto; }
 
-  /* Bar */
-  .bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--ground) 92%, transparent);
-    border-bottom: 1px solid var(--hair-soft); backdrop-filter: saturate(1.4) blur(8px); }
-  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
-    font: 700 18px/1 var(--display); font-stretch: 112%; }
-  .brand img { width: 28px; height: 28px; }
-  .bar nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
-  .bar nav a { color: var(--ink-2); text-decoration: none; }
-  .bar nav a:hover { color: var(--ink); text-decoration: underline; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: #fff; text-decoration: none;
-    font: 600 16px/1 var(--sans); padding: 14px 22px; border-radius: 4px; transition: background .2s; }
-  .btn:hover { background: var(--primary-hover); text-decoration: none; }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 16px/1 var(--sans); color: #0a0e13; background: var(--ink); border-radius: 10px; padding: 15px 22px; text-decoration: none; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 8px 20px -10px rgb(0 0 0 / .8); transition: background .2s, transform .2s var(--ease); }
+  .btn:hover { background: #fff; color: #0a0e13; transform: translateY(-1px); }
   .btn svg { width: 18px; height: 18px; }
-  .btn.small { padding: 9px 14px; font-size: 14px; }
+  .btn.small { font-size: 14px; padding: 9px 14px; border-radius: 8px; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset; }
 
-  /* Hero: a deep survey-blue plate, the page's one large field of colour */
-  .plate { background: var(--plate); color: var(--plate-ink); }
-  .plate .lede { color: var(--plate-muted); }
-  .plate .meta { color: var(--plate-muted); }
-  .plate .btn { background: #fff; color: var(--s4); }
-  .plate .btn:hover { background: #dde7f1; }
-  .plate :focus-visible { outline-color: #fff; }
-  .plate .chart { border-color: transparent; color: var(--ink); }
-  .plate + .strata i:nth-child(1) { background: var(--s4); } .plate + .strata i:nth-child(2) { background: var(--s3); }
-  .plate + .strata i:nth-child(3) { background: var(--s2); } .plate + .strata i:nth-child(4) { background: var(--s1); }
-  .plate + .strata { grid-template-rows: 18px 14px 10px 6px; }
+  /* Nav */
+  .bar { position: sticky; top: 14px; z-index: 20; margin: 14px auto 0; max-width: 1200px; padding: 0 16px; }
+  .bar .in { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 10px 0 18px; border: 1px solid var(--line); border-radius: 14px; background: rgb(16 22 29 / .72); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 18px var(--display); font-stretch: 110%; }
+  .brand img { width: 28px; height: 28px; }
+  .bar nav { display: flex; gap: 26px; margin-left: auto; }
+  .bar nav a { color: var(--ink-3); text-decoration: none; font-size: 15px; }
+  .bar nav a:hover { color: var(--ink); }
+
   /* Hero */
-  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding-block: 72px 64px; }
-  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-  h1 { font-size: clamp(44px, 6vw, 76px); line-height: .98; font-weight: 800; font-stretch: 88%; letter-spacing: -0.012em; word-spacing: 0.04em; }
-  .lede { font-size: 20px; color: var(--ink-2); margin: 22px 0 32px; max-width: 40ch; }
-  .meta { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-  .chart { background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 26px 28px 20px; }
-  .chart h2 { font-size: 23px; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
-  .chart p.sub { margin: 4px 0 18px; font-size: 14px; color: var(--muted); }
-  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .bars li { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 14px; font-size: 15px; }
-  .bars .track { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .bars .fill { height: 22px; background: var(--s3); border-radius: 0 2px 2px 0; flex: none;
-    transition: background .35s cubic-bezier(.16,1,.3,1), opacity .35s; }
-  .bars .val { font: 14px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
-  .bars li.us .fill { background: var(--fault); min-width: 4px; }
-  .bars li.us .who { font-weight: 700; }
-  .bars li.us .val { color: var(--ink); font-weight: 700; }
-  .bars[data-focus] li:not(.us):not(.on) .fill { opacity: .35; }
-  .chart .note { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--hair-soft); font-size: 13px; color: var(--muted); }
+  .hero { position: relative; text-align: center; padding: 72px 0 0; isolation: isolate; }
+  .beams { position: absolute; inset: -140px 0 auto; height: 900px; z-index: -1; pointer-events: none; overflow: hidden; mask-image: linear-gradient(#000 55%, transparent); -webkit-mask-image: linear-gradient(#000 55%, transparent); }
+  .beams svg { position: absolute; left: 50%; top: 0; width: 1800px; height: 900px; transform: translateX(-50%); }
+  .hero h1 { font-size: clamp(46px, 7vw, 92px); font-weight: 820; font-stretch: 78%; line-height: .96; letter-spacing: -.025em; max-width: 900px; margin: 0 auto; }
+  .hero .sub { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); max-width: 44ch; margin: 20px auto 0; }
+  .hero .sub strong { color: var(--ink); font-weight: 600; }
+  .cta { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .meta { font: 13.5px var(--mono); color: var(--ink-3); }
 
-  /* Strata divider, from the logo's bands */
-  .strata { display: grid; grid-template-rows: 6px 10px 14px 18px; }
-  .strata i:nth-child(1) { background: var(--s1); } .strata i:nth-child(2) { background: var(--s2); }
-  .strata i:nth-child(3) { background: var(--s3); } .strata i:nth-child(4) { background: var(--s4); }
+  /* App window */
+  .stage { perspective: 1800px; margin-top: 40px; }
+  .window { position: relative; max-width: 1120px; margin: 0 auto; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 40px 90px -30px rgb(0 0 0 / .9); overflow: hidden; transform-origin: 50% 0; }
+  .stage::before { content: ""; position: absolute; left: 50%; width: min(1000px, 90vw); height: 360px; transform: translate(-50%, 120px); background: radial-gradient(closest-side, rgb(74 122 166 / .45), transparent); filter: blur(30px); z-index: -1; }
+  .stage { position: relative; }
+  /* The one authored moment: the window rises flat into place on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .stage .window { animation: rise 1.1s var(--ease) .15s both; }
+    @keyframes rise { from { transform: translateY(28px) rotateX(8deg); } to { transform: none; } }
+  }
+  .shot.mac { position: relative; }
+  .lights { position: absolute; top: 1.1%; left: 14px; display: flex; gap: 7px; }
+  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .lights i + i { background: #febc2e; }
+  .lights i + i + i { background: #28c840; }
+  .caption { margin-top: 16px; font-size: 13px; color: var(--ink-3); text-align: center; }
 
-  section { padding: 96px 0; }
-  section + section { border-top: 1px solid var(--hair-soft); }
-  h2.title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 750; font-stretch: 92%; letter-spacing: -0.008em; word-spacing: 0.04em; max-width: 22ch; }
-  .intro { color: var(--ink-2); font-size: 19px; max-width: 62ch; margin: 18px 0 0; }
+  /* Databases */
+  .note { font-size: 14px; color: var(--ink-3); margin-top: 18px; }
+  .note b { color: var(--ink-2); font-weight: 600; }
 
-  /* Annotated screenshot */
-  .shot { margin: 48px 0 0; }
-  .frame { position: relative; border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; background: var(--paper); }
-  .pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--s4); color: #fff;
-    font: 700 15px/30px var(--display); text-align: center; box-shadow: 0 0 0 3px var(--paper); }
-  .legend { list-style: none; counter-reset: pin; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 28px 0 0; padding: 0; }
-  .legend li { counter-increment: pin; position: relative; padding-left: 42px; font-size: 15px; color: var(--ink-2); }
-  .legend li::before { content: counter(pin); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
-    border: 2px solid var(--s4); color: var(--ink); font: 700 14px/24px var(--display); text-align: center; }
-  .legend strong { display: block; color: var(--ink); font-weight: 650; margin-bottom: 2px; }
+  /* Price */
+  .price { margin-top: 48px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+  .free { border-radius: 14px; padding: 34px; background: linear-gradient(160deg, #1b2f44, #12202e 60%); border: 1px solid rgb(127 167 207 / .25); }
+  .free .big { font: 820 120px/1 var(--display); font-stretch: 78%; letter-spacing: -.03em; }
+  .free ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .free li { display: flex; gap: 10px; color: var(--ink-2); font-size: 16px; }
+  .free li svg { width: 18px; height: 18px; color: var(--sky); flex: none; margin-top: 4px; }
+  .them { border-radius: 14px; border: 1px solid var(--line); background: var(--raised); display: grid; }
+  .them > div { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 22px 26px; border-top: 1px solid var(--line); }
+  .them > div:first-child { border-top: 0; }
+  .them b { font: 700 17px var(--display); }
+  .them span { color: var(--ink-2); font-size: 15.5px; }
+  .them .amt { display: block; font: 700 22px var(--mono); color: var(--ink); margin-bottom: 2px; }
 
-  /* Switching guide */
-  .tabs { display: flex; gap: 0; margin: 40px 0 0; border-bottom: 1px solid var(--hair); }
-  .tabs button { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
-    padding: 12px 22px 14px; font: 700 18px/1 var(--display); font-stretch: 100%; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--hair); border-top: 0; background: var(--paper);
-    border-radius: 0 0 4px 4px; }
-  .panel[hidden] { display: none; }
-  .col { padding: 26px 28px 30px; }
-  .col + .col { border-left: 1px solid var(--hair-soft); }
-  .col h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; font-stretch: 100%; margin-bottom: 14px; }
-  .col h3 svg { width: 20px; height: 20px; flex: none; }
-  .col ul { margin: 0; padding: 0; list-style: none; }
-  .col li { padding: 9px 0; border-top: 1px solid var(--hair-soft); font-size: 15.5px; line-height: 1.5; }
-  .col li:first-child { border-top: 0; padding-top: 0; }
-  .same h3 { color: var(--ink-2); } .better h3 { color: var(--good); } .missing h3 { color: var(--muted); }
-  .col.better { background: var(--good-wash); }
-  .better li { position: relative; padding-left: 26px; }
-  .better li::before { content: ""; position: absolute; left: 0; top: 13px; width: 15px; height: 15px; background: var(--good);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .better li:first-child::before { top: 4px; }
-  .tabs button[aria-selected="true"] { border-bottom-color: var(--s3); }
-  .missing li { color: var(--ink-2); }
-  .panel-foot { grid-column: 1 / -1; padding: 14px 28px; border-top: 1px solid var(--hair-soft); font-size: 14px; color: var(--muted); }
+  /* Size bars */
 
-  /* Edit flow */
-  .flow-grid { display: grid; gap: 40px; margin-top: 48px; }
-  .flow { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
-  .flow::before { content: ""; position: absolute; left: 16px; right: 16px; top: 15px; height: 2px; background: var(--s2); }
-  .flow li { position: relative; padding: 50px 0 0; }
-  .flow .dot { position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--paper);
-    border: 2px solid var(--s3); display: grid; place-items: center; }
-  .flow .dot svg { width: 16px; height: 16px; color: var(--s3); }
-  .flow li.prod .dot { border-color: var(--s4); background: var(--s4); } .flow li.prod .dot svg { color: #fff; }
-  .flow h3 { font-size: 18px; font-weight: 700; font-stretch: 100%; }
-  .flow p { margin: 4px 0 0; font-size: 15.5px; color: var(--ink-2); }
-  .flow code { font: 13.5px var(--mono); background: var(--staged); border: 1px solid var(--staged-edge); padding: 1px 6px; border-radius: 3px; color: var(--ink); }
-  figure { margin: 0; }
-  figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
+  /* Feature rows */
+  .feature { margin-top: 48px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: center; }
+  .feature.flip { grid-template-columns: 1.6fr 1fr; }
+  .feature.flip .copy { order: 2; }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 24px 60px -28px rgb(0 0 0 / .85); background: var(--panel); }
+  .points { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 18px; }
+  .points li { padding-left: 16px; border-left: 1px solid var(--line-2); }
+  .points b { display: block; font-weight: 600; color: var(--ink); }
+  .points span { color: var(--ink-3); font-size: 15.5px; }
+  .pair { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tile { border-radius: 14px; border: 1px solid var(--line); background: var(--raised); padding: 30px 30px 0; overflow: hidden; display: flex; flex-direction: column; }
+  .tile p { color: var(--ink-3); margin-top: 10px; font-size: 15.5px; }
+  .tile .shot { margin-top: 26px; border-radius: 10px 10px 0 0; border-bottom: 0; box-shadow: none; }
+
+  /* Next release */
+  .next { position: relative; margin-top: 120px; padding: 110px 0 120px; background: radial-gradient(80% 60% at 50% 0%, rgb(45 74 102 / .45), transparent 70%), var(--ground); border-top: 1px solid var(--line); }
+  .showcase { margin-top: 48px; display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start; }
+  .picker { display: grid; gap: 6px; }
+  .picker button { text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid transparent; background: none; color: var(--ink-3); cursor: pointer; font: inherit; transition: background .25s, border-color .25s, color .25s; }
+  .picker button b { display: block; font: 700 18px var(--display); color: var(--ink-2); }
+  .picker button span { font-size: 14.5px; line-height: 1.45; display: block; margin-top: 4px; }
+  .picker button:hover b { color: var(--ink); }
+  .picker button[aria-selected="true"] { background: var(--raised); border-color: var(--line-2); color: var(--ink-2); }
+  .picker button[aria-selected="true"] b { color: var(--ink); }
+  .views { display: grid; }
+  .views figure { grid-area: 1 / 1; margin: 0; transition: opacity .45s var(--ease), transform .45s var(--ease); }
+  .views figure[aria-hidden="true"] { opacity: 0; transform: translateY(10px) scale(.99); pointer-events: none; }
+  .views figcaption { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+
+  /* Install */
+
+  .center { text-align: center; }
+  .note.center { max-width: 62ch; margin-left: auto; margin-right: auto; }
+  .db-logos { list-style: none; padding: 0; margin: 48px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 44px; }
+  .db-logos li { display: grid; justify-items: center; gap: 14px; font-size: 15px; font-weight: 600; color: var(--ink-2); width: 104px; text-align: center; }
+  .db-logos .logo { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 20px; background: #e8ecf0; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 12px 30px rgb(0 0 0 / .35); transition: transform .3s var(--ease); }
+  .db-logos li:not(.soon):hover .logo { transform: translateY(-3px); }
+  .db-logos .soon { color: var(--ink-3); font-weight: 500; }
+  .db-logos .soon .logo { background: #1a222c; box-shadow: 0 0 0 1px var(--line) inset; }
+  .db-logos .soon img { filter: grayscale(1) brightness(2.2); opacity: .55; }
+  .db-logos small { display: block; margin-top: -8px; font: 12px var(--mono); color: var(--ink-3); opacity: .8; }
+  .hero .first { display: block; margin-top: -4px; font-size: 13.5px; color: var(--ink-3); }
+  .hero .first a { color: var(--sky); }
+  tr.group th { padding: 22px 20px 10px; font: 600 12.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); border-top: 1px solid var(--line-2); }
+  .soon-tag { display: inline-block; font: 600 12px var(--sans); color: var(--sky); border: 1px solid rgb(127 167 207 / .35); border-radius: 999px; padding: 2px 8px; margin-right: 6px; }
+  #compare .src { margin-top: 18px; font-size: 13px; color: var(--ink-3); max-width: 90ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mk { width: 20px; height: 20px; display: block; }
+  .mk.yes { color: var(--sky); }
+  td.us .mk.yes { color: #a9c6e3; }
+  .mk.no { color: #6b7682; }
+  .mk.soon { color: var(--sky); opacity: .75; }
+  .mk.unknown { color: #4b5560; }
+  td .nt { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+  td.us .mk.soon + .nt, td.us .mk.soon:only-child::after { color: var(--sky); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend .mk { width: 16px; height: 16px; }
+  @media (max-width: 720px) {
+    table { min-width: 600px; font-size: 14px; }
+    th, td { padding: 14px 12px; }
+    tbody th[scope="row"], thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--raised); width: 118px; box-shadow: 1px 0 0 var(--line); }
+    tr.group th span { position: sticky; left: 12px; }
+    .swipe { display: block; }
+  }
+  .swipe { display: none; margin-top: 12px; font-size: 13px; color: var(--ink-3); }
+  .price-src { margin-top: 18px; font-size: 13px; color: var(--ink-3); }
+  .price-src a, .src a { color: var(--ink-2); }
+  .perf { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .bars { margin: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--raised); padding: 26px 26px 28px; }
+  .bars figcaption h3 { font-size: 19px; }
+  .bars figcaption span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-3); }
+  .bars ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; }
+  .bars li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; font-size: 14px; color: var(--ink-2); }
+  .bars .who { grid-column: 1; grid-row: 1; }
+  .bars .val { grid-column: 2; grid-row: 1; font: 13.5px var(--mono); color: var(--ink-2); }
+  .bars .track { grid-column: 1 / -1; height: 10px; border-radius: 3px; background: rgb(255 255 255 / .04); }
+  .bars .fill { display: block; height: 100%; border-radius: 3px; background: #4b5866; min-width: 3px; transform-origin: left; }
+  .bars .us { color: var(--ink); font-weight: 600; }
+  .bars .us .val { color: var(--ink); }
+  .bars .us .fill { background: var(--sky); }
+  .bars li:hover .fill { filter: brightness(1.25); }
+  #performance .src { margin-top: 18px; font-size: 13px; color: var(--ink-3); max-width: 90ch; }
+  @media (max-width: 980px) { .perf { grid-template-columns: 1fr; } }
   /* Comparison table */
-  #compare { background: var(--band); }
-  section#compare + section { border-top: 0; }
-  .table-wrap { margin-top: 44px; overflow-x: auto; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
-  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 15px; }
-  th, td { text-align: left; padding: 15px 18px; border-top: 1px solid var(--hair-soft); vertical-align: top; }
-  thead th { border-top: 0; font: 700 16px/1.2 var(--display); font-stretch: 100%; background: var(--sheet); }
-  tbody th { font-weight: 600; color: var(--ink-2); width: 17%; }
-  td.us, thead th.us { background: color-mix(in srgb, var(--s2) 14%, var(--paper)); }
-  thead th.us { background: var(--s4); color: #fff; }
-  td.us .tick { display: inline-block; width: 15px; height: 15px; margin-right: 3px; vertical-align: -2px; color: var(--good); }
-  td.us { color: var(--ink); font-weight: 600; }
-  td .num { font-size: 14.5px; }
-  .swipe { display: none; margin: 24px 0 -28px; font-size: 14px; color: var(--muted); }
-  .sources { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); max-width: 90ch; }
+  .table-wrap { margin-top: 40px; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; background: var(--raised); }
+  table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 16px 20px; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; font: 700 16px var(--display); color: var(--ink-2); }
+  tbody th { font-weight: 600; color: var(--ink-2); width: 170px; }
+  td { color: var(--ink-3); }
+  th.us, td.us { background: rgb(74 122 166 / .1); color: var(--ink); }
+  thead .us { color: var(--ink); }
 
-  /* Gallery */
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
-  .pair { align-items: start; }
-  .pair h3 { font-size: 20px; font-weight: 700; font-stretch: 100%; margin: 0 0 4px; }
-  .pair p { margin: 0 0 20px; color: var(--ink-2); font-size: 15.5px; }
-
-  /* First launch */
-  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 44px 0 0; padding: 0;
-    border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
-  .steps li { counter-increment: s; padding: 26px 28px 28px; }
-  .steps li + li { border-left: 1px solid var(--hair-soft); }
-  .steps li::before { content: counter(s); display: block; font: 800 44px/1 var(--display); font-stretch: 80%; color: var(--s3); margin-bottom: 12px; }
-  .steps h3 { font-size: 18px; font-weight: 700; font-stretch: 100%; }
-  .steps p { margin: 6px 0 0; font-size: 15.5px; color: var(--ink-2); }
-  .term { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; align-items: baseline; }
-  .term p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
-  pre { margin: 0; font: 14px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 12px 16px; overflow-x: auto; }
+  .sources { font-size: 13px; color: var(--ink-3); margin-top: 16px; max-width: 90ch; }
 
   /* Close */
-  .close { background: var(--s4); color: #eef3f8; padding: 88px 0; }
-  .close .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
-  .close h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.02; font-weight: 800; font-stretch: 88%; letter-spacing: -0.01em; word-spacing: 0.04em; max-width: 16ch; }
-  .close p { margin: 12px 0 0; color: #c9d7e5; }
-  .close .btn { background: #fff; color: var(--s4); font-size: 17px; padding: 16px 26px; }
-  .close .btn:hover { background: #dde7f1; }
-  .close a.plain { color: #c9d7e5; }
-  footer { padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
-  footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+  .close { position: relative; text-align: center; padding: 140px 0 130px; margin-top: 120px; overflow: hidden; border-top: 1px solid var(--line); isolation: isolate; }
+  .close::before { content: ""; position: absolute; left: 50%; top: 100%; width: 1200px; height: 700px; transform: translate(-50%, -55%); background: radial-gradient(closest-side, rgb(74 122 166 / .5), transparent); z-index: -1; }
+  .close img { width: 72px; height: 72px; margin: 0 auto 28px; }
+  .close h2 { font-size: clamp(40px, 5.6vw, 72px); }
+  .close .cta { margin-top: 30px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--ink-3); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 980px) {
-    .hero, .flow-grid { grid-template-columns: 1fr; gap: 44px; }
-    .legend { grid-template-columns: 1fr 1fr; }
-    .pair { grid-template-columns: 1fr; }
+            .price, .feature, .feature.flip, .pair, .showcase { grid-template-columns: 1fr; }
+    .feature.flip .copy { order: 0; }
+          .picker { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 720px) {
     .wrap { padding: 0 20px; }
+    section { padding-top: 88px; }
     .bar nav { display: none; }
-    .bar .btn.small { margin-left: auto; }
-    .hero { padding-block: 44px 48px; }
-    section { padding: 68px 0; }
-    .pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; line-height: 22px; box-shadow: 0 0 0 2px var(--paper); }
-    .legend { grid-template-columns: 1fr; gap: 16px; }
-    .tabs button { padding: 12px 14px 14px; font-size: 16px; }
-    .panel { grid-template-columns: 1fr; }
-    .col + .col { border-left: 0; border-top: 1px solid var(--hair-soft); }
-    .steps { grid-template-columns: 1fr; }
-    .steps li + li { border-left: 0; border-top: 1px solid var(--hair-soft); }
-    .term { grid-template-columns: 1fr; }
-    .bars li { grid-template-columns: 76px 1fr; }
-    .flow { grid-template-columns: 1fr; gap: 22px; }
-    .flow::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
-    .flow li { padding: 0 0 0 52px; }
-    .swipe { display: block; }
-    tbody th, thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 0 var(--hair); }
-    thead th:first-child { background: var(--sheet); }
-    tbody th { width: 110px; min-width: 110px; }
+    .bar .in { justify-content: space-between; }
+    .hero { padding-top: 72px; }
+      .stage { margin-top: 52px; }
+            .them > div { grid-template-columns: 1fr; gap: 6px; }
+    .free .big { font-size: 96px; }
+        .picker { grid-template-columns: 1fr; }
+    tbody th { position: sticky; left: 0; background: var(--raised); box-shadow: 1px 0 0 var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .views figure, .btn { transition: none; }
   }
 </style>
 </head>
@@ -238,261 +255,283 @@
   <symbol id="i-same" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7.5h12M4 12.5h12"/></symbol>
   <symbol id="i-better" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
   <symbol id="i-missing" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="3 2.6"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l3 3L7 16H4v-3z"/></symbol>
-  <symbol id="i-stack" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l7-3.5L17 7l-7 3.5z"/><path d="M3 11l7 3.5 7-3.5"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.2"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V3.5M5 4h9l-2 3.5 2 3.5H5"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></symbol>
+  <symbol id="i-no" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></symbol>
+  <symbol id="i-soon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 10h8"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></symbol>
 </svg>
 
 <header class="bar">
-  <div class="wrap">
+  <div class="in">
     <a class="brand" href="#top"><img src="logo.svg" alt="">Quarry Studio</a>
     <nav aria-label="Page">
-      <a href="#switching">Switching</a>
+      <a href="#databases">Databases</a>
+      <a href="#price">Price</a>
+      <a href="#performance">Performance</a>
       <a href="#compare">Compare</a>
-      <a href="#first-launch">First launch</a>
-      <a href="https://github.com/MrHenryD/quarry-studio-releases/releases">Releases</a>
+      <a href="#features">Features</a>
+      <a href="#next">New</a>
     </nav>
     <a class="btn small" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg">Download</a>
   </div>
 </header>
 
 <main id="top">
-  <div class="plate"><div class="wrap hero">
-    <div>
-      <h1>The SQL client you don't pay for.</h1>
-      <p class="lede">Postgres, MySQL, MariaDB, SQL Server and SQLite. No account, no subscription, no tab limit. Just a small Mac app that does the daily work.</p>
-      <a class="btn" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg">
-        <svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac
-      </a>
-      <p class="meta">Version 0.1.0 · <span class="num">7.6 MB</span> · macOS on Apple silicon (M1 or later)</p>
+  <div class="hero">
+    <div class="beams" aria-hidden="true">
+      <svg viewBox="0 0 1800 900" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .8 0" result="a"/>
+            <feComposite in="SourceGraphic" in2="a" operator="in"/>
+          </filter>
+          <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fa7cf" stop-opacity="0"/><stop offset=".5" stop-color="#7fa7cf"/><stop offset="1" stop-color="#7fa7cf" stop-opacity="0"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a7aa6" stop-opacity="0"/><stop offset=".5" stop-color="#4a7aa6"/><stop offset="1" stop-color="#4a7aa6" stop-opacity="0"/></linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d4a66" stop-opacity="0"/><stop offset=".5" stop-color="#2d4a66"/><stop offset="1" stop-color="#2d4a66" stop-opacity="0"/></linearGradient>
+          <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dde1e5" stop-opacity="0"/><stop offset=".5" stop-color="#dde1e5"/><stop offset="1" stop-color="#dde1e5" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g transform="rotate(-16 900 450)">
+          <g filter="url(#soft)">
+            <rect x="-200" y="120" width="2200" height="70" fill="url(#g4)" opacity=".12"/>
+            <rect x="-200" y="230" width="2200" height="110" fill="url(#g1)" opacity=".5"/>
+            <rect x="-200" y="380" width="2200" height="130" fill="url(#g2)" opacity=".6"/>
+            <rect x="-200" y="550" width="2200" height="170" fill="url(#g3)" opacity=".8"/>
+          </g>
+          <g filter="url(#grain)">
+            <rect x="-200" y="130" width="2200" height="50" fill="url(#g4)" opacity=".18"/>
+            <rect x="-200" y="245" width="2200" height="80" fill="url(#g1)" opacity=".8"/>
+            <rect x="-200" y="395" width="2200" height="100" fill="url(#g2)"/>
+            <rect x="-200" y="570" width="2200" height="130" fill="url(#g3)"/>
+          </g>
+          <g opacity=".7">
+            <rect x="-200" y="245" width="2200" height="2" fill="url(#g1)"/>
+            <rect x="-200" y="395" width="2200" height="2" fill="url(#g1)"/>
+            <rect x="-200" y="570" width="2200" height="2" fill="url(#g2)"/>
+          </g>
+        </g>
+      </svg>
     </div>
+    <div class="wrap">
+      <h1>The SQL client for&nbsp;Mac you don't pay for.</h1>
+      <p class="sub"><strong>Free for work, with no account, no subscription and no tab limit.</strong> A small, fast Mac app for the queries you run every day.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <span class="meta">Version 0.1.1 · 10.6 MB · Apple silicon</span>
+        <span class="first">Not notarized by Apple yet, so the first open takes <a href="https://github.com/MrHenryD/quarry-studio-releases#opening-it-the-first-time">one extra step</a>.</span>
+      </div>
+    </div>
+    <div class="wrap stage">
+      <div class="window">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="img/hero-dark.webp" width="2560" height="1520" fetchpriority="high" alt="Quarry Studio with a Postgres connection open: the schema tree on the left, a SQL query with an autocomplete list offering the status column, and sixteen result rows below.">
+      </div>
+      <p class="caption">The real app, with sample data.</p>
+    </div>
+  </div>
 
-    <figure class="chart" aria-labelledby="chart-title">
-      <h2 id="chart-title">Download size, Mac on Apple silicon</h2>
-      <p class="sub">The file you download before you can run a query.</p>
-      <ul class="bars" id="bars">
-        <li class="us"><span class="who">Quarry</span><span class="track"><span class="fill" style="width:0.64%"></span><span class="val">7.6 MB</span></span></li>
-        <li data-tool="dbeaver"><span class="who">DBeaver</span><span class="track"><span class="fill" style="width:10.6%"></span><span class="val">126 MB</span></span></li>
-        <li data-tool="tableplus"><span class="who">TablePlus</span><span class="track"><span class="fill" style="width:13.9%"></span><span class="val">165 MB</span></span></li>
-        <li data-tool="datagrip"><span class="who">DataGrip</span><span class="track"><span class="fill" style="width:72%"></span><span class="val">1,186 MB</span></span></li>
+  <section id="databases" aria-labelledby="db-title">
+    <div class="wrap">
+      <h2 id="db-title" class="center">Supported databases.</h2>
+      <ul class="db-logos">
+        <li><span class="logo"><img src="img/db/postgresql.svg" alt="" width="44" height="44"></span>PostgreSQL</li>
+        <li><span class="logo"><img src="img/db/mysql.svg" alt="" width="44" height="44"></span>MySQL</li>
+        <li><span class="logo"><img src="img/db/mariadb.svg" alt="" width="44" height="44"></span>MariaDB</li>
+        <li><span class="logo"><img src="img/db/microsoftsqlserver.svg" alt="" width="44" height="44"></span>SQL Server</li>
+        <li><span class="logo"><img src="img/db/sqlite.svg" alt="" width="44" height="44"></span>SQLite</li>
+        <li><span class="logo"><img src="img/db/clickhouse.svg" alt="" width="44" height="44"></span>ClickHouse</li>
+        <li><span class="logo"><img src="img/db/redis.svg" alt="" width="44" height="44"></span>Redis</li>
+        <li><span class="logo"><img src="img/db/mongodb.svg" alt="" width="44" height="44"></span>MongoDB</li>
+        <li><span class="logo"><img src="img/db/cassandra.svg" alt="" width="44" height="44"></span>Cassandra</li>
+        <li><span class="logo"><img src="img/db/snowflake.svg" alt="" width="44" height="44"></span>Snowflake<small>Not yet tested</small></li>
+        <li><span class="logo"><img src="img/db/googlebigquery.svg" alt="" width="44" height="44"></span>BigQuery<small>Not yet tested</small></li>
+        <li class="soon"><span class="logo"><img src="img/db/oracle.svg" alt="" width="44" height="44"></span>Oracle<small>Coming soon</small></li>
       </ul>
-      <p class="note">Latest Apple silicon installers from each vendor, measured on 3 December 2026. DataGrip 2026.3, DBeaver Community, TablePlus build 854.</p>
-    </figure>
-  </div></div>
-
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-  <section id="switching" aria-labelledby="switch-title">
-    <div class="wrap">
-      <h2 class="title" id="switch-title">Coming from another client?</h2>
-      <p class="intro">What stays the same, what gets better, and what Quarry Studio doesn't do yet. Pick the one you use now.</p>
-
-      <div class="tabs" role="tablist" aria-label="Your current SQL client">
-        <button role="tab" id="t-datagrip" aria-controls="p-datagrip" aria-selected="true" data-tool="datagrip">DataGrip</button>
-        <button role="tab" id="t-tableplus" aria-controls="p-tableplus" aria-selected="false" tabindex="-1" data-tool="tableplus">TablePlus</button>
-        <button role="tab" id="t-dbeaver" aria-controls="p-dbeaver" aria-selected="false" tabindex="-1" data-tool="dbeaver">DBeaver</button>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-datagrip" aria-labelledby="t-datagrip">
-        <div class="col same"><h3><svg aria-hidden="true"><use href="#i-same"/></svg>Works the same</h3><ul>
-          <li><span class="num">⌘↵</span> runs the statement at the cursor</li>
-          <li>Autocomplete for tables, columns and aliases</li>
-          <li>Edit cells in the grid, then commit</li>
-          <li>SSH tunnels and TLS settings per connection</li>
-          <li>Explain, query history, CSV and JSON export</li>
-        </ul></div>
-        <div class="col better"><h3><svg aria-hidden="true"><use href="#i-better"/></svg>Better in Quarry</h3><ul>
-          <li>Free for work too. No JetBrains account, licence or subscription.</li>
-          <li>A <span class="num">7.6 MB</span> download instead of <span class="num">1,186 MB</span>. No Java runtime.</li>
-          <li>Every grid change is shown as SQL before you commit.</li>
-          <li>Production connections ask before every write.</li>
-        </ul></div>
-        <div class="col missing"><h3><svg aria-hidden="true"><use href="#i-missing"/></svg>Not in Quarry yet</h3><ul>
-          <li>Oracle, Snowflake, BigQuery, ClickHouse and the many other engines DataGrip reads</li>
-          <li>ER diagrams, schema compare and refactoring</li>
-          <li>AI assistant</li>
-          <li>Windows, Linux and Intel Macs</li>
-        </ul></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-tableplus" aria-labelledby="t-tableplus" hidden>
-        <div class="col same"><h3><svg aria-hidden="true"><use href="#i-same"/></svg>Works the same</h3><ul>
-          <li>A small, fast Mac app, not a Java one</li>
-          <li>Edit, add and delete rows, review the SQL, then commit</li>
-          <li>Production connections are marked and guarded</li>
-          <li>SSH tunnels, with passwords in the macOS Keychain</li>
-        </ul></div>
-        <div class="col better"><h3><svg aria-hidden="true"><use href="#i-better"/></svg>Better in Quarry</h3><ul>
-          <li>Free with no limits. TablePlus's free trial stops at <span class="num">2</span> tabs, <span class="num">2</span> windows and <span class="num">2</span> advanced filters.</li>
-          <li>No licence to buy. TablePlus starts at <span class="num">$99</span> with one year of updates.</li>
-          <li>A <span class="num">7.6 MB</span> download instead of <span class="num">165 MB</span>.</li>
-        </ul></div>
-        <div class="col missing"><h3><svg aria-hidden="true"><use href="#i-missing"/></svg>Not in Quarry yet</h3><ul>
-          <li>Redis, MongoDB, Cassandra and the other engines TablePlus supports</li>
-          <li>Importing from CSV</li>
-          <li>Plugins</li>
-          <li>Windows, Linux, iOS and Intel Macs</li>
-        </ul></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-dbeaver" aria-labelledby="t-dbeaver" hidden>
-        <div class="col same"><h3><svg aria-hidden="true"><use href="#i-same"/></svg>Works the same</h3><ul>
-          <li>Free</li>
-          <li>Postgres, MySQL, MariaDB, SQL Server and SQLite</li>
-          <li>SSH tunnels and TLS settings</li>
-          <li>Grid editing, export, query history</li>
-        </ul></div>
-        <div class="col better"><h3><svg aria-hidden="true"><use href="#i-better"/></svg>Better in Quarry</h3><ul>
-          <li>A Mac app built in Rust, not an Eclipse application on Java</li>
-          <li>A <span class="num">7.6 MB</span> download instead of <span class="num">126 MB</span></li>
-          <li>Opens straight to your connections. No workspaces or perspectives to set up.</li>
-          <li><span class="num">⌘K</span> jumps to any table, connection or action</li>
-        </ul></div>
-        <div class="col missing"><h3><svg aria-hidden="true"><use href="#i-missing"/></svg>Not in Quarry yet</h3><ul>
-          <li>Oracle, DB2 and the long tail of JDBC drivers</li>
-          <li>ER diagrams and data compare</li>
-          <li>Importing data</li>
-          <li>Windows, Linux and Intel Macs</li>
-        </ul></div>
-      </div>
+      <p class="note center">Services that speak the same protocol connect too, such as Supabase, Neon, CockroachDB, PlanetScale, TiDB and Azure SQL.</p>
     </div>
   </section>
 
-  <section aria-labelledby="daily">
+  <section id="price" aria-labelledby="price-title">
     <div class="wrap">
-      <h2 class="title" id="daily">Everything you open a SQL client for, every day.</h2>
-      <p class="intro">Browse the schema, write the query, read the rows. Quarry Studio does the daily work well and leaves out the rest, so it opens fast and stays out of your way.</p>
-      <figure class="shot">
-        <div class="frame">
-          <picture>
-            <source srcset="img/editor-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="img/editor-light.webp" width="1600" height="950" alt="Quarry Studio with a Postgres connection open: the schema tree on the left, a SQL query with an autocomplete list offering the status column, and sixteen result rows below.">
-          </picture>
-          <span class="pin" style="left:19%;top:22.5%" aria-hidden="true">1</span>
-          <span class="pin" style="left:63%;top:17.8%" aria-hidden="true">2</span>
-          <span class="pin" style="left:68.5%;top:28.5%" aria-hidden="true">3</span>
-          <span class="pin" style="left:44%;top:54%" aria-hidden="true">4</span>
+      <div class="head">
+        <h2 id="price-title">Free means free.</h2>
+        <p class="lead">Use it at work, on as many connections and tabs as you like. Here is what the others charge, from their own pricing pages.</p>
+      </div>
+      <div class="price">
+        <div class="free">
+          <h3>Quarry Studio</h3>
+          <div class="big">$0</div>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free for commercial use</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No account or sign-in</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No limit on tabs, windows or filters</li>
+          </ul>
         </div>
-        <ol class="legend">
-          <li><strong>Every connection, one tree</strong>Schemas and tables load fast, even with thousands of tables. Production connections wear a red mark.</li>
-          <li><strong>Run what's under the cursor</strong>Press <span class="num">⌘↵</span> to run the statement you're in. Cancel stops it on the server.</li>
-          <li><strong>Autocomplete that knows your schema</strong>Tables, columns and aliases from the database you're connected to.</li>
-          <li><strong>Results that page</strong><span class="num">500</span> rows at a time, up to <span class="num">50,000</span>. Sort, copy, export to CSV or JSON.</li>
-        </ol>
-        <figcaption>Sample data. Shown in your system's light or dark appearance.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section aria-labelledby="edit-title">
-    <div class="wrap">
-      <h2 class="title" id="edit-title">See the SQL before it touches your data.</h2>
-      <p class="intro">Fix a row in the grid and nothing happens until you say so. Every change is staged, written out as SQL, and committed in one transaction.</p>
-      <div class="flow-grid">
-        <figure>
-          <div class="frame">
-            <picture>
-              <source srcset="img/preview-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="img/preview-light.webp" width="2002" height="690" loading="lazy" alt="An orders table on a production connection with two staged changes. The SQL preview lists BEGIN, an INSERT, a DELETE and COMMIT, and the button reads Commit to production.">
-            </picture>
-          </div>
-          <figcaption>Two staged changes on a production connection, with the SQL that will run. Sample data.</figcaption>
-        </figure>
-        <ol class="flow">
-          <li><span class="dot"><svg aria-hidden="true"><use href="#i-edit"/></svg></span>
-            <h3>Edit, add or delete</h3><p>Change a cell, add a row, or pick rows by number and press Delete.</p></li>
-          <li><span class="dot"><svg aria-hidden="true"><use href="#i-stack"/></svg></span>
-            <h3>Staged, not saved</h3><p>Changed rows turn <code>yellow</code>. Revert drops them all.</p></li>
-          <li><span class="dot"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
-            <h3>Read the SQL</h3><p>Preview SQL shows the exact <code>UPDATE</code>, <code>INSERT</code> and <code>DELETE</code> statements.</p></li>
-          <li class="prod"><span class="dot"><svg aria-hidden="true"><use href="#i-flag"/></svg></span>
-            <h3>Production asks first</h3><p>On a production connection the button says Commit to production, and the SQL is always shown.</p></li>
-          <li><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-            <h3>One transaction</h3><p>All of it commits together, or none of it does. The rows are read back so you see what was saved.</p></li>
-        </ol>
+        <div class="them">
+          <div><b>TablePlus</b><span><span class="amt">$99</span>licence with one year of updates. The free trial stops at <span class="num">2</span> tabs, <span class="num">2</span> windows and <span class="num">2</span> advanced filters.</span></div>
+          <div><b>DataGrip</b><span><span class="amt" style="font-family:var(--sans)">Paid</span>subscription for work. Free for non-commercial use since October 2025, with a JetBrains account.</span></div>
+          <div><b>DBeaver</b><span><span class="amt">$0</span>for Community Edition, an Eclipse application on Java.</span></div>
+        </div>
       </div>
+      <p class="price-src">Prices from <a href="https://tableplus.com/pricing">tableplus.com/pricing</a> and the <a href="https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/">JetBrains announcement</a>, checked on 3 December 2026. Prices change, so check the vendor before you buy.</p>
     </div>
   </section>
 
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section id="performance" aria-labelledby="perf-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="perf-title">Light on your Mac.</h2>
+        <p class="lead">The same Mac, each app freshly opened. Shorter is better.</p>
+      </div>
+      <div class="perf">
+        <figure class="bars">
+          <figcaption><h3>Download</h3><span>Installer size</span></figcaption>
+          <ul>
+            <li class="us"><span class="who">Quarry Studio</span><span class="track"><span class="fill" style="width:0.9%"></span></span><span class="val">10.6 MB</span></li>
+            <li><span class="who">DBeaver</span><span class="track"><span class="fill" style="width:10.6%"></span></span><span class="val">126 MB</span></li>
+            <li><span class="who">TablePlus</span><span class="track"><span class="fill" style="width:13.9%"></span></span><span class="val">165 MB</span></li>
+            <li><span class="who">DataGrip</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">1,186 MB</span></li>
+          </ul>
+        </figure>
+        <figure class="bars">
+          <figcaption><h3>Memory</h3><span>Just opened, no connection</span></figcaption>
+          <ul>
+            <li><span class="who">TablePlus</span><span class="track"><span class="fill" style="width:5.5%"></span></span><span class="val">57 MB</span></li>
+            <li class="us"><span class="who">Quarry Studio</span><span class="track"><span class="fill" style="width:8.7%"></span></span><span class="val">90 MB</span></li>
+            <li><span class="who">DBeaver</span><span class="track"><span class="fill" style="width:33.5%"></span></span><span class="val">346 MB</span></li>
+            <li><span class="who">DataGrip</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">1,032 MB</span></li>
+          </ul>
+        </figure>
+        <figure class="bars">
+          <figcaption><h3>CPU while idle</h3><span>Average over 60 seconds</span></figcaption>
+          <ul>
+            <li class="us"><span class="who">Quarry Studio</span><span class="track"><span class="fill" style="width:2.0%"></span></span><span class="val">0.0%</span></li>
+            <li><span class="who">TablePlus</span><span class="track"><span class="fill" style="width:2.0%"></span></span><span class="val">0.1%</span></li>
+            <li><span class="who">DBeaver</span><span class="track"><span class="fill" style="width:74.0%"></span></span><span class="val">3.7%</span></li>
+            <li><span class="who">DataGrip</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">5.0%</span></li>
+          </ul>
+        </figure>
+      </div>
+      <p class="src">Measured on a MacBook Air (M3, 16 GB, macOS 26.6): Quarry Studio 0.1.1 on 4 December 2026, DataGrip 2026.3, TablePlus 27.4 and DBeaver Community 24.2.1 on 3 December, each from its latest Apple silicon installer. Memory is the total footprint of the app and its helper processes, as Activity Monitor counts it, 45 seconds after opening.</p>
+    </div>
+  </section>
 
   <section id="compare" aria-labelledby="compare-title">
     <div class="wrap">
-      <h2 class="title" id="compare-title">Side by side.</h2>
-      <p class="intro">Facts only: what each one costs, what it asks of you, and what it weighs.</p>
-      <p class="swipe">Swipe the table sideways to see all four.</p>
+      <div class="head">
+        <h2 id="compare-title">Side by side.</h2>
+        <p class="lead">The everyday tools the others have, for free.</p>
+      </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Detail</span></th><th scope="col" class="us">Quarry Studio</th><th scope="col">DataGrip</th><th scope="col">TablePlus</th><th scope="col">DBeaver Community</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">Detail</span></th><th scope="col" class="us">Quarry Studio</th><th scope="col">DataGrip</th><th scope="col">TablePlus</th><th scope="col">DBeaver Community</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Price</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> Free</td><td>Free for non-commercial use. Paid subscription for work.</td><td>Free trial. Licence from <span class="num">$99</span>, one year of updates.</td><td>Free</td></tr>
-            <tr><th scope="row">Limits when free</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> None</td><td>Non-commercial use only</td><td><span class="num">2</span> tabs, <span class="num">2</span> windows, <span class="num">2</span> advanced filters</td><td>None</td></tr>
-            <tr><th scope="row">Account to start</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> No</td><td>JetBrains account</td><td>No</td><td>No</td></tr>
-            <tr><th scope="row">Download, Apple silicon</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> <span class="num">7.6 MB</span></td><td><span class="num">1,186 MB</span></td><td><span class="num">165 MB</span></td><td><span class="num">126 MB</span></td></tr>
-            <tr><th scope="row">Built on</th><td class="us"><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg> Rust and the system WebKit</td><td>Java (JetBrains Runtime)</td><td>Native macOS</td><td>Java (Eclipse)</td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="5"><span>Cost</span></th></tr>
+            <tr><th scope="row">Free for work</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk no" role="img" aria-label="No"><use href="#i-no"/></svg><span class="nt">Non-commercial only</span></td><td><svg class="mk no" role="img" aria-label="No"><use href="#i-no"/></svg><span class="nt">Trial: 2 tabs, 2 windows</span></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">No account needed</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk no" role="img" aria-label="No"><use href="#i-no"/></svg><span class="nt">JetBrains account</span></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="5"><span>Everyday work</span></th></tr>
+            <tr><th scope="row">Autocomplete from your schema</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">Edit the grid, see the SQL first</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">Production connections marked</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg><span class="nt">Colour and read-only</span></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">SSH tunnels</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">Rename a table or column</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">ER diagrams</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td></tr>
+            <tr><th scope="row">Schema compare with migration SQL</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg></td><td><svg class="mk unknown" role="img" aria-label="Not listed"><use href="#i-unknown"/></svg></td><td><svg class="mk no" role="img" aria-label="No"><use href="#i-no"/></svg><span class="nt">Paid editions</span></td></tr>
+            <tr><th scope="row">Claude reads your databases</th><td class="us"><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg><span class="nt">Read-only</span></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg><span class="nt">No read-only mode</span></td><td><svg class="mk yes" role="img" aria-label="Yes"><use href="#i-yes"/></svg><span class="nt">Read-only tokens</span></td><td><svg class="mk no" role="img" aria-label="No"><use href="#i-no"/></svg><span class="nt">Paid editions</span></td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="5"><span>Reach</span></th></tr>
             <tr><th scope="row">Runs on</th><td class="us">macOS, Apple silicon</td><td>macOS, Windows, Linux</td><td>macOS, Windows, Linux, iOS</td><td>macOS, Windows, Linux</td></tr>
-            <tr><th scope="row">Databases</th><td class="us">Postgres, MySQL, MariaDB, SQL Server, SQLite</td><td>Dozens, including Oracle, Snowflake, BigQuery</td><td>Dozens, including Redis and MongoDB</td><td>Dozens through JDBC</td></tr>
+            <tr><th scope="row">Built on</th><td class="us">Rust and the system WebKit</td><td>Java</td><td>Native macOS</td><td>Java</td></tr>
+            <tr><th scope="row">Databases</th><td class="us">11, with Oracle coming</td><td>Dozens</td><td>Dozens</td><td>Dozens</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="sources">Sources: download sizes measured from each vendor's latest Apple silicon installer on 3 December 2026. TablePlus limits and price from <a href="https://tableplus.com/pricing">tableplus.com/pricing</a>. DataGrip's non-commercial licence from the <a href="https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/">JetBrains announcement</a>, October 2025. Prices change; check the vendor before you buy.</p>
+      <p class="swipe">Swipe the table to compare.</p>
+      <p class="legend"><span><svg class="mk yes" role="img" aria-hidden="true"><use href="#i-yes"/></svg>Yes</span><span><svg class="mk no" role="img" aria-hidden="true"><use href="#i-no"/></svg>No</span><span><svg class="mk unknown" role="img" aria-hidden="true"><use href="#i-unknown"/></svg>Not listed by the vendor</span></p>
+      <p class="src">Features from each vendor's own documentation, checked on 3 December 2026.</p>
     </div>
   </section>
 
-  <section aria-labelledby="more-title">
+  <section id="features" aria-labelledby="daily-title">
     <div class="wrap">
-      <h2 class="title" id="more-title">Two more things you'll reach for daily.</h2>
+      <div class="feature">
+        <div class="copy">
+          <h2 id="daily-title">Built for the queries you run every day.</h2>
+          <ul class="points">
+            <li><b>Autocomplete that knows your schema</b><span>Tables, columns and aliases from the database you're connected to.</span></li>
+            <li><b>Run what's under the cursor</b><span>Press <span class="num">⌘↵</span> to run the statement you're in. Cancel stops it on the server.</span></li>
+            <li><b>Results that page</b><span><span class="num">500</span> rows at a time, up to <span class="num">50,000</span>. Sort, copy, export to CSV or JSON.</span></li>
+          </ul>
+        </div>
+        <div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/work-dark.webp" width="2560" height="1520" loading="lazy" alt="The orders table open in Quarry Studio: rows 1 to 16 loaded in 9 ms, with Load more and Export above the grid."></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy">
+          <h2>See the SQL before it touches your data.</h2>
+          <ul class="points">
+            <li><b>Staged, not saved</b><span>Edit a cell, add or delete a row, and it turns <code>yellow</code> until you commit.</span></li>
+            <li><b>Read the exact SQL</b><span>Preview the <code>UPDATE</code>, <code>INSERT</code> and <code>DELETE</code> statements, then commit them in one transaction.</span></li>
+            <li><b>Production is marked</b><span>On a production connection the button reads Commit to production, and the SQL is always shown first.</span></li>
+          </ul>
+        </div>
+        <div class="shot"><img src="img/preview-dark.webp" width="2002" height="690" loading="lazy" alt="An orders table on a production connection with two staged changes. The SQL preview lists BEGIN, an INSERT, a DELETE and COMMIT, and the button reads Commit to production."></div>
+      </div>
+
       <div class="pair">
-        <figure>
-          <h3>⌘K goes anywhere</h3>
+        <div class="tile">
+          <h3><span class="num">⌘K</span> goes anywhere</h3>
           <p>Type a few letters of any table, connection or action and press Return.</p>
-          <div class="frame"><picture>
-            <source srcset="img/palette-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="img/palette-light.webp" width="1284" height="436" loading="lazy" alt="The ⌘K box over the editor, with ref typed and refunds tables from two connections at the top of the list.">
-          </picture></div>
-        </figure>
-        <figure>
+          <div class="shot"><img src="img/palette-dark.webp" width="1284" height="436" loading="lazy" alt="The ⌘K box over the editor, with ref typed and refunds tables from two connections at the top of the list."></div>
+        </div>
+        <div class="tile">
           <h3>Reach databases behind a bastion</h3>
-          <p>SSH with your agent, a key file or a password. Only hosts you already trust in known_hosts are accepted.</p>
-          <div class="frame"><picture>
-            <source srcset="img/ssh-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="img/ssh-light.webp" width="1100" height="625" loading="lazy" alt="The connection form for a production Postgres database with Connect through SSH ticked and a bastion host filled in.">
-          </picture></div>
-        </figure>
+          <p>SSH with your agent, a key file or a password. Passwords stay in the macOS Keychain.</p>
+          <div class="shot"><img src="img/ssh-dark.webp" width="1100" height="625" loading="lazy" alt="The connection form for a production Postgres database with Connect through SSH ticked and a bastion host filled in."></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="first-launch" aria-labelledby="launch-title">
+  <div class="next" id="next">
     <div class="wrap">
-      <h2 class="title" id="launch-title">Opening it the first time.</h2>
-      <p class="intro">Quarry Studio isn't notarized by Apple yet, so macOS asks once before it opens. It takes a minute.</p>
-      <ol class="steps">
-        <li><h3>Drag it to Applications</h3><p>Open the downloaded file and drag Quarry Studio into the Applications folder.</p></li>
-        <li><h3>Open it, then click Done</h3><p>macOS says it can't check the app for malicious software. Click Done.</p></li>
-        <li><h3>Choose Open Anyway</h3><p>In System Settings, open Privacy &amp; Security, scroll down and click Open Anyway next to Quarry Studio.</p></li>
-      </ol>
-      <div class="term">
-        <p>Prefer Terminal? This does the same:</p>
-        <pre>xattr -dr com.apple.quarantine "/Applications/Quarry Studio.app"</pre>
+      <div class="head center">
+        <h2>New in 0.1.1.</h2>
+        <p class="lead">ER diagrams, schema compare, safe renames, and Claude beside the editor.</p>
       </div>
-      <p class="intro" style="font-size:16px">When a saved connection first opens, macOS asks whether Quarry Studio may use your Keychain, where it keeps your passwords. Click Always Allow.</p>
+      <div class="showcase">
+        <div class="picker" role="tablist" aria-label="New in 0.1.1" aria-orientation="vertical">
+          <button role="tab" id="n-er" aria-controls="v-er" aria-selected="true"><b>ER diagrams</b><span>Every table and foreign key in a schema. Drag to arrange, double-click to open.</span></button>
+          <button role="tab" id="n-cmp" aria-controls="v-cmp" aria-selected="false" tabindex="-1"><b>Schema compare</b><span>Diff two schemas, even across servers, and get the SQL that makes one match the other.</span></button>
+          <button role="tab" id="n-claude" aria-controls="v-claude" aria-selected="false" tabindex="-1"><b>Ask Claude</b><span>Ask in a panel beside the editor. Claude reads the tables it needs and writes the query. Runs on your Anthropic API key or your Claude plan.</span></button>
+          <button role="tab" id="n-ai" aria-controls="v-ai" aria-selected="false" tabindex="-1"><b>AI complete</b><span>Pause while typing and Claude suggests the rest of the statement in grey. Tab accepts it.</span></button>
+          <button role="tab" id="n-ren" aria-controls="v-cmp" aria-selected="false" tabindex="-1" data-view="v-cmp"><b>Rename safely</b><span>Rename a table or column and see the exact SQL for your engine before it runs.</span></button>
+        </div>
+        <div class="views">
+          <figure id="v-er" role="tabpanel" aria-labelledby="n-er" aria-hidden="false"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/er-dark.webp" width="1600" height="938" loading="lazy" alt="An ER diagram of six tables with lines for their foreign keys."></div><figcaption>Sample data.</figcaption></figure>
+          <figure id="v-cmp" role="tabpanel" aria-labelledby="n-cmp" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/cmp-dark.webp" width="1600" height="938" loading="lazy" alt="Schema compare between a local and a production schema, listing eight differences beside the ALTER TABLE statements that fix them."></div><figcaption>Sample data.</figcaption></figure>
+          <figure id="v-claude" role="tabpanel" aria-labelledby="n-claude" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/claude-dark.webp" width="1600" height="958" loading="lazy" alt="The Ask Claude panel beside the editor: Claude lists the tables it read, writes a query ranking customers by spend, and explains it."></div><figcaption>Claude can never write. It sees rows only from connections you share with it, and Claude Desktop or Claude Code can read those too.</figcaption></figure>
+          <figure id="v-ai" role="tabpanel" aria-labelledby="n-ai" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/complete-dark.webp" width="1600" height="958" loading="lazy" alt="A join typed in the editor, with Claude's suggested ON clause shown in grey after the cursor."></div><figcaption>Sample data.</figcaption></figure>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+
+
 </main>
 
-<div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="close">
   <div class="wrap">
-    <div>
-      <h2>Keep the subscription money.</h2>
-      <p>Version 0.1.0 · <span class="num">7.6 MB</span> · macOS on Apple silicon · <a class="plain" href="https://github.com/MrHenryD/quarry-studio-releases/releases">all releases</a></p>
+    <img src="logo.svg" alt="">
+    <h2>Keep the subscription money.</h2>
+    <div class="cta">
+      <a class="btn" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+      <span class="meta">Version 0.1.1 · 10.6 MB · Apple silicon · <a href="https://github.com/MrHenryD/quarry-studio-releases/releases">all releases</a></span>
     </div>
-    <a class="btn" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
   </div>
 </div>
+
 <footer>
   <div class="wrap">
     <span>Quarry Studio is free to use.</span>
@@ -501,28 +540,24 @@
 </footer>
 
 <script>
-  // Coming-from tabs: arrow keys move between tabs; the chosen tool's bar stays lit in the size chart.
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const bars = document.getElementById("bars");
-  const pick = (t) => {
-    tabs.forEach((x) => {
-      const on = x === t;
-      x.setAttribute("aria-selected", on);
-      x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-    });
-    bars.dataset.focus = t.dataset.tool;
-    bars.querySelectorAll("li[data-tool]").forEach((li) => li.classList.toggle("on", li.dataset.tool === t.dataset.tool));
-  };
-  tabs.forEach((t, i) => {
+// Tab groups: click or arrow keys switch; Home/End jump. Each group shows one panel at a time.
+function tabs(list, show) {
+  const ts = [...list.querySelectorAll('[role="tab"]')];
+  const pick = (t) => { ts.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; }); show(t); };
+  ts.forEach((t, i) => {
     t.addEventListener("click", () => pick(t));
     t.addEventListener("keydown", (e) => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length];
-      pick(n); n.focus(); e.preventDefault();
+      const k = e.key, n = ts.length;
+      const j = k === "ArrowRight" || k === "ArrowDown" ? (i + 1) % n : k === "ArrowLeft" || k === "ArrowUp" ? (i - 1 + n) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+      if (j < 0) return;
+      pick(ts[j]); ts[j].focus(); e.preventDefault();
     });
   });
+}
+tabs(document.querySelector(".picker"), (t) => {
+  const id = t.dataset.view || t.getAttribute("aria-controls");
+  document.querySelectorAll(".views figure").forEach((f) => f.setAttribute("aria-hidden", f.id !== id));
+});
 </script>
 </body>
 </html>
