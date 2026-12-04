@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Quarry Studio, "Strata Q": an ink Q over a core of rock strata; the red tail is the fault line.
+       The tile fills the macOS icon grid (824 px inside a 1024 canvas), so the margin stays transparent. -->
+  <defs>
+    <clipPath id="hole"><circle cx="492" cy="482" r="200"/></clipPath>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6e9ec"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" fill="none" stroke="#c9cfd5"/>
+  <g clip-path="url(#hole)">
+    <rect x="250" y="270" width="500" height="120" fill="#dde1e5"/>
+    <rect x="250" y="390" width="500" height="100" fill="#7fa7cf"/>
+    <rect x="250" y="490" width="500" height="100" fill="#4a7aa6"/>
+    <rect x="250" y="590" width="500" height="120" fill="#2d4a66"/>
+  </g>
+  <circle cx="492" cy="482" r="252" fill="none" stroke="#22262b" stroke-width="104"/>
+  <line x1="600" y1="600" x2="742" y2="742" stroke="#c0392b" stroke-width="96" stroke-linecap="square"/>
+</svg>

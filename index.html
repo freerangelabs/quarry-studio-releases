@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarry Studio · a free SQL client for Mac</title>
+<meta name="description" content="A free desktop SQL client for Postgres, MySQL, MariaDB, SQL Server and SQLite.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ground: #f2f4f5; --paper: #ffffff; --ink: #22262b; --ink-2: #4a525b; --muted: #5d6670;
+    --hair: #c9cfd5; --primary: #2d4a66; --primary-hover: #243d55; --fault: #c0392b;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ground: #16191d; --paper: #1b1f24; --ink: #e3e6e9; --ink-2: #b9c0c7; --muted: #8c96a1;
+      --hair: #343b43; --primary: #4a7aa6; --primary-hover: #5a8ab6; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 var(--sans); }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
+  header { display: flex; gap: 24px; align-items: center; }
+  header img { width: 96px; height: 96px; flex: none; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  .lede { margin: 6px 0 0; font-size: 19px; color: var(--ink-2); }
+  .get { margin: 40px 0 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .button { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600;
+    padding: 12px 22px; border-radius: 4px; }
+  .button:hover { background: var(--primary-hover); }
+  .button:focus-visible, a:focus-visible { outline: 2px solid var(--fault); outline-offset: 2px; }
+  .req { color: var(--muted); font-size: 14px; }
+  h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 48px 0 12px;
+    padding-top: 16px; border-top: 1px solid var(--hair); }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  code { font: 14px var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 3px; padding: 1px 5px; }
+  pre { font: 14px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 4px;
+    padding: 12px 14px; overflow-x: auto; }
+  .engines { font-family: var(--mono); font-size: 15px; color: var(--ink-2); }
+  a { color: var(--primary); }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 520px) { header { flex-direction: column; align-items: flex-start; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" alt="">
+    <div>
+      <h1>Quarry Studio</h1>
+      <p class="lede">A free SQL client for the Mac. Connect, query, edit rows, export.</p>
+    </div>
+  </header>
+
+  <div class="get">
+    <a class="button" href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg">Download for Mac</a>
+    <span class="req">Apple silicon (M1 or later) · free · <a href="https://github.com/MrHenryD/quarry-studio-releases/releases">all releases</a></span>
+  </div>
+
+  <h2>Databases</h2>
+  <p class="engines">Postgres · MySQL · MariaDB · SQL&nbsp;Server · SQLite</p>
+  <p>Servers that speak the same protocol, such as Supabase, Neon, CockroachDB, PlanetScale, TiDB and Azure SQL, should connect through the matching engine. They haven't been tested yet.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>SQL editor with autocomplete for tables and columns. Run the statement at the cursor with ⌘↵.</li>
+    <li>Results grid with sorting and paging. Edit cells, add and delete rows, preview the SQL, then commit.</li>
+    <li>Connections marked production ask before every write. Read-only connections refuse writes.</li>
+    <li>SSH tunnels with your SSH agent, a key file or a password.</li>
+    <li>⌘K to jump to any table, connection or action.</li>
+    <li>Export a full result to CSV or JSON. Query history you can search.</li>
+    <li>Passwords stay in your macOS Keychain.</li>
+  </ul>
+
+  <h2>Opening it the first time</h2>
+  <p>Quarry Studio is not notarized by Apple yet, so macOS asks before the first launch.</p>
+  <ol>
+    <li>Open the downloaded file and drag Quarry Studio into Applications.</li>
+    <li>Open Quarry Studio. macOS says it can't check the app. Click <strong>Done</strong>.</li>
+    <li>Go to System Settings, then Privacy &amp; Security. Scroll down and click <strong>Open Anyway</strong> next to Quarry Studio.</li>
+  </ol>
+  <p>You only do this once. If you prefer Terminal, this does the same:</p>
+  <pre>xattr -dr com.apple.quarantine "/Applications/Quarry Studio.app"</pre>
+  <p>The first time a saved connection opens, macOS asks whether Quarry Studio may use your Keychain. Click <strong>Always Allow</strong>.</p>
+
+  <footer>Free to use. Report a problem in <a href="https://github.com/MrHenryD/quarry-studio-releases/issues">issues</a>.</footer>
+</main>
+</body>
+</html>
