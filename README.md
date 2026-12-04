@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MrHenryD/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><b>Download for Mac</b></a>
+  <a href="https://github.com/freerangelabs/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><b>Download for Mac</b></a>
   &nbsp;·&nbsp;
-  <a href="https://mrhenryd.github.io/quarry-studio-releases/">Website</a>
+  <a href="https://freerangelabs.github.io/quarry-studio-releases/">Website</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/MrHenryD/quarry-studio-releases/releases">All releases</a>
+  <a href="https://github.com/freerangelabs/quarry-studio-releases/releases">All releases</a>
 </p>
 
 <p align="center"><sub>Version 0.1.1 · 10.6 MB · macOS on Apple silicon (M1 or later)</sub></p>
@@ -93,4 +93,4 @@ When a saved connection first opens, macOS asks whether Quarry Studio may use yo
 
 ## Problems and ideas
 
-[Open an issue](https://github.com/MrHenryD/quarry-studio-releases/issues). This repository holds the release builds and the website; the source code is private.
+[Open an issue](https://github.com/freerangelabs/quarry-studio-releases/issues). This repository holds the release builds and the website; the source code is private.
