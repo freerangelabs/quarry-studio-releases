@@ -1,0 +1,20 @@
+name: An idea
+description: Something Quarry Studio should do, or do differently.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Quarry Studio to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What are you trying to get done?
+      description: The task behind the idea helps more than a feature name.
+  - type: input
+    id: version
+    attributes:
+      label: Quarry Studio version
+      placeholder: "0.2.0"

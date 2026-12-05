@@ -1,0 +1,39 @@
+name: Something isn't working
+description: A bug, a crash, or a database or storage service Quarry Studio gets wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please don't paste passwords, keys, connection strings or data from your databases: this page is public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead. Include the error message if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Connect to a Postgres 16 database
+        2. Run SELECT ...
+        3. ...
+  - type: input
+    id: engine
+    attributes:
+      label: Database or storage, and its version
+      placeholder: "Postgres 16.4, or S3 on MinIO"
+  - type: input
+    id: version
+    attributes:
+      label: Quarry Studio version
+      description: Filled in when you use Send feedback in the app.
+      placeholder: "0.2.0"
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and chip
+      placeholder: "macOS 15.2, Apple silicon"
