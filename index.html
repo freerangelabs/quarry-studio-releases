@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quarry Studio: a free SQL client for Mac</title>
-<meta name="description" content="A free SQL client for macOS. Postgres, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, Cassandra, MongoDB and Redis. No account, no subscription, no tab limit. 10.6 MB.">
+<title>Quarry Studio: a free SQL and file-storage client for Mac</title>
+<meta name="description" content="A free SQL and file-storage client for macOS. Postgres, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, Cassandra, MongoDB and Redis, plus SFTP, FTP and S3. No account, no subscription, no tab limit. __DMG_MB__ MB.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0e13">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -317,17 +317,17 @@
     </div>
     <div class="wrap">
       <h1>The SQL client for&nbsp;Mac you don't pay for.</h1>
-      <p class="sub"><strong>Free for work, with no account, no subscription and no tab limit.</strong> A small, fast Mac app for the queries you run every day.</p>
+      <p class="sub"><strong>Free for work, with no account, no subscription and no tab limit.</strong> A small, fast Mac app for the queries you run every day, and for the files next to them on SFTP, FTP and S3.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/freerangelabs/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
-        <span class="meta">Version 0.1.1 · 10.6 MB · Apple silicon</span>
+        <span class="meta">Version 0.2.0 · __DMG_MB__ MB · Apple silicon</span>
         <span class="first">Not notarized by Apple yet, so the first open takes <a href="https://github.com/freerangelabs/quarry-studio-releases#opening-it-the-first-time">one extra step</a>.</span>
       </div>
     </div>
     <div class="wrap stage">
       <div class="window">
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        <img src="img/hero-dark.webp" width="2560" height="1520" fetchpriority="high" alt="Quarry Studio with a Postgres connection open: the customers table's columns listed in the sidebar, a join in the editor with Claude's suggested WHERE clause in grey, and sixteen result rows below.">
+        <img src="img/hero-dark.webp" width="2560" height="1520" fetchpriority="high" alt="Quarry Studio with a Postgres connection open: the customers table's columns listed in the sidebar, a join in the editor with Quarry Sense's suggested WHERE clause in grey, and sixteen result rows below.">
       </div>
       <p class="caption">The real app, with sample data.</p>
     </div>
@@ -480,6 +480,31 @@
         <div class="shot"><img src="img/preview-dark.webp" width="2002" height="690" loading="lazy" alt="An orders table on a production connection with two staged changes. The SQL preview lists BEGIN, an INSERT, a DELETE and COMMIT, and the button reads Commit to production."></div>
       </div>
 
+      <div class="feature">
+        <div class="copy">
+          <h2>Files next to your databases.</h2>
+          <ul class="points">
+            <li><span>Browse SFTP, FTP, FTPS and S3, including S3-compatible servers such as MinIO and SeaweedFS. Open folders, upload, download, make a folder, and delete after a confirm step.</span></li>
+            <li><span>Preview a CSV or TSV as a table (the first 500 rows), pretty-printed JSON, PDF, images including SVG, audio, video and text. Large folders show 500 rows at a time.</span></li>
+            <li><span>Passwords and keys stay in the macOS Keychain, and SFTP only trusts hosts already in <code>~/.ssh/known_hosts</code>. Listing 5,000 S3 objects took about <span class="num">170 ms</span> on a local test server.</span></li>
+            <li><span>FTPS, audio previews and video previews have not been tested yet.</span></li>
+          </ul>
+        </div>
+        <div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/storage-dark.webp" width="1600" height="950" loading="lazy" alt="The storage browser on an S3 bucket: folders and files with type icons, and orders.csv previewed as a table beside the list."></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy">
+          <h2>A faster query, with the reasons.</h2>
+          <ul class="points">
+            <li><span>Select a query, or put the cursor in one, and Quarry Boost asks the AI you chose for a faster version.</span></li>
+            <li><span>A dialog shows your query and the suggestion side by side, what changed and why, and index ideas. Quarry never runs the index ideas.</span></li>
+            <li><span>Accept the suggestion or keep yours. If the query is already fine, it says so.</span></li>
+          </ul>
+        </div>
+        <div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/boost-dark.webp" width="1600" height="950" loading="lazy" alt="The Quarry Boost dialog: a date(created_at) filter rewritten as a range on created_at, with the reason and a CREATE INDEX idea."></div>
+      </div>
+
       <div class="pair">
         <div class="tile">
           <h3><span class="num">⌘K</span> goes anywhere</h3>
@@ -498,22 +523,26 @@
   <div class="next" id="next">
     <div class="wrap">
       <div class="head center">
-        <h2>New in 0.1.1.</h2>
-        <p class="lead">ER diagrams, schema compare, safe renames, and Claude beside the editor.</p>
+        <h2>Recent additions.</h2>
+        <p class="lead">Quarry Boost, Quarry Sense, three AI providers, storage and a Feedback button arrived in 0.2.0. ER diagrams and schema compare came in 0.1.1.</p>
       </div>
       <div class="showcase">
-        <div class="picker" role="tablist" aria-label="New in 0.1.1" aria-orientation="vertical">
-          <button role="tab" id="n-er" aria-controls="v-er" aria-selected="true"><b>ER diagrams</b><span>Every table and foreign key in a schema. Drag to arrange, double-click to open.</span></button>
+        <div class="picker" role="tablist" aria-label="Recent additions" aria-orientation="vertical">
+          <button role="tab" id="n-boost" aria-controls="v-boost" aria-selected="true"><b>Quarry Boost</b><span>Select a query and see a faster version beside yours, with what changed and why.</span></button>
+          <button role="tab" id="n-sense" aria-controls="v-sense" aria-selected="false" tabindex="-1"><b>Quarry Sense</b><span>Pause while typing and the AI suggests the rest of the statement in grey. Tab accepts it.</span></button>
+          <button role="tab" id="n-prov" aria-controls="v-prov" aria-selected="false" tabindex="-1"><b>Three AI providers</b><span>Claude, ChatGPT or OpenRouter. Switch provider and model from the chip in the editor toolbar.</span></button>
+          <button role="tab" id="n-ask" aria-controls="v-ask" aria-selected="false" tabindex="-1"><b>Ask AI</b><span>Chat in a panel beside the editor. The AI reads the tables it needs and writes the query.</span></button>
+          <button role="tab" id="n-er" aria-controls="v-er" aria-selected="false" tabindex="-1"><b>ER diagrams</b><span>Every table and foreign key in a schema. Drag to arrange, double-click to open.</span></button>
           <button role="tab" id="n-cmp" aria-controls="v-cmp" aria-selected="false" tabindex="-1"><b>Schema compare</b><span>Diff two schemas, even across servers, and get the SQL that makes one match the other.</span></button>
-          <button role="tab" id="n-claude" aria-controls="v-claude" aria-selected="false" tabindex="-1"><b>Ask Claude</b><span>Ask in a panel beside the editor. Claude reads the tables it needs and writes the query. Runs on your Anthropic API key or your Claude plan.</span></button>
-          <button role="tab" id="n-ai" aria-controls="v-ai" aria-selected="false" tabindex="-1"><b>AI complete</b><span>Pause while typing and Claude suggests the rest of the statement in grey. Tab accepts it.</span></button>
           <button role="tab" id="n-ren" aria-controls="v-cmp" aria-selected="false" tabindex="-1" data-view="v-cmp"><b>Rename safely</b><span>Rename a table or column and see the exact SQL for your engine before it runs.</span></button>
         </div>
         <div class="views">
-          <figure id="v-er" role="tabpanel" aria-labelledby="n-er" aria-hidden="false"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/er-dark.webp" width="1600" height="938" loading="lazy" alt="An ER diagram of six tables with lines for their foreign keys."></div><figcaption>Sample data.</figcaption></figure>
+          <figure id="v-boost" role="tabpanel" aria-labelledby="n-boost" aria-hidden="false"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/boost-dark.webp" width="1600" height="950" loading="lazy" alt="The Quarry Boost dialog beside a query that filters on date(created_at), with the rewritten range, the reason and a CREATE INDEX idea."></div><figcaption>Index ideas are shown and never run. Quarry Boost has not been tested with ChatGPT or OpenRouter yet.</figcaption></figure>
+          <figure id="v-sense" role="tabpanel" aria-labelledby="n-sense" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/complete-dark.webp" width="1600" height="958" loading="lazy" alt="A join typed in the editor, with Quarry Sense's suggested ON clause shown in grey after the cursor."></div><figcaption>Sample data.</figcaption></figure>
+          <figure id="v-prov" role="tabpanel" aria-labelledby="n-prov" aria-hidden="true"><div class="shot"><img src="img/ai-dark.webp" width="1080" height="720" loading="lazy" alt="The AI chip's popover with Claude, ChatGPT and OpenRouter buttons and a list of Claude models."></div><figcaption>Claude runs on an Anthropic API key or on Claude Code with your Claude plan, ChatGPT on a Plus or Pro plan, and OpenRouter lists its free models first. Claude models: Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2. The choice applies to Ask AI, Quarry Sense and Quarry Boost.</figcaption></figure>
+          <figure id="v-ask" role="tabpanel" aria-labelledby="n-ask" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/claude-dark.webp" width="1600" height="958" loading="lazy" alt="The Ask AI panel beside the editor: the AI lists the tables it read, writes a query ranking customers by spend, and explains it."></div><figcaption>Ask AI runs read-only queries, and only on connections you share. Connect Claude, in AI settings, lets Claude Desktop and Claude Code read those connections too.</figcaption></figure>
+          <figure id="v-er" role="tabpanel" aria-labelledby="n-er" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/er-dark.webp" width="1600" height="938" loading="lazy" alt="An ER diagram of six tables with lines for their foreign keys."></div><figcaption>Sample data.</figcaption></figure>
           <figure id="v-cmp" role="tabpanel" aria-labelledby="n-cmp" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/cmp-dark.webp" width="1600" height="938" loading="lazy" alt="Schema compare between a local and a production schema, listing eight differences beside the ALTER TABLE statements that fix them."></div><figcaption>Sample data.</figcaption></figure>
-          <figure id="v-claude" role="tabpanel" aria-labelledby="n-claude" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/claude-dark.webp" width="1600" height="958" loading="lazy" alt="The Ask Claude panel beside the editor: Claude lists the tables it read, writes a query ranking customers by spend, and explains it."></div><figcaption>Claude can never write. It sees rows only from connections you share with it, and Claude Desktop or Claude Code can read those too.</figcaption></figure>
-          <figure id="v-ai" role="tabpanel" aria-labelledby="n-ai" aria-hidden="true"><div class="shot mac"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/complete-dark.webp" width="1600" height="958" loading="lazy" alt="A join typed in the editor, with Claude's suggested ON clause shown in grey after the cursor."></div><figcaption>Sample data.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -528,7 +557,7 @@
     <h2>Keep the subscription money.</h2>
     <div class="cta">
       <a class="btn" href="https://github.com/freerangelabs/quarry-studio-releases/releases/latest/download/Quarry-Studio-macOS.dmg"><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
-      <span class="meta">Version 0.1.1 · 10.6 MB · Apple silicon · <a href="https://github.com/freerangelabs/quarry-studio-releases/releases">all releases</a></span>
+      <span class="meta">Version 0.2.0 · __DMG_MB__ MB · Apple silicon · <a href="https://github.com/freerangelabs/quarry-studio-releases/releases">all releases</a></span>
     </div>
   </div>
 </div>

@@ -17,7 +17,7 @@
   <a href="https://github.com/freerangelabs/quarry-studio-releases/releases">All releases</a>
 </p>
 
-<p align="center"><sub>Version 0.1.1 · 10.6 MB · macOS on Apple silicon (M1 or later)</sub></p>
+<p align="center"><sub>Version 0.2.0 · __DMG_MB__ MB · macOS on Apple silicon (M1 or later)</sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/editor-dark.webp">
@@ -34,6 +34,8 @@
 - Production connections ask before every write and always show the SQL. Read-only connections refuse writes.
 - Connections can go through an SSH tunnel using your agent, a key file or a password, with TLS settings per connection. Passwords stay in the macOS Keychain.
 - `⌘K` jumps to any table, connection or action. Query history is searchable, and Explain is one click away.
+- Storage: browse SFTP, FTP and S3 (and S3-compatible servers such as MinIO) next to your databases, and preview CSV, JSON, PDF, images and text in place. FTPS, audio and video previews have not been tested yet.
+- Quarry Boost shows a faster version of a query beside yours, with what changed and why. Quarry Sense suggests the rest of the line as you type. Both, and Ask AI, run on Claude, ChatGPT or OpenRouter. Quarry Boost has not been tested with ChatGPT or OpenRouter yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/preview-dark.webp">
