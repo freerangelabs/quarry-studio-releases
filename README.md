@@ -17,7 +17,7 @@
   <a href="https://github.com/freerangelabs/quarry-studio-releases/releases">All releases</a>
 </p>
 
-<p align="center"><sub>Version 0.2.0 · __DMG_MB__ MB · macOS on Apple silicon (M1 or later)</sub></p>
+<p align="center"><sub>Version 0.2.0 · 11.5 MB · macOS on Apple silicon (M1 or later)</sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/editor-dark.webp">
@@ -68,12 +68,12 @@
 | Price | **Free** | Free for non-commercial use, paid subscription for work | Free trial, licence from $99 | Free |
 | Limits when free | **None** | Non-commercial use only | 2 tabs, 2 windows, 2 advanced filters | None |
 | Account to start | **No** | JetBrains account | No | No |
-| Download, Apple silicon | **10.6 MB** | 1,186 MB | 165 MB | 126 MB |
+| Download, Apple silicon | **11.5 MB** | 1,186 MB | 165 MB | 126 MB |
 | Built on | **Rust and the system WebKit** | Java | Native macOS | Java (Eclipse) |
 | Runs on | macOS, Apple silicon | macOS, Windows, Linux | macOS, Windows, Linux, iOS | macOS, Windows, Linux |
 | Databases | Postgres, MySQL, MariaDB, SQL Server, SQLite, ClickHouse, Cassandra, MongoDB, Redis, Snowflake, BigQuery | Dozens | Dozens | Dozens |
 
-<sub>Download sizes measured from each vendor's latest Apple silicon installer on 3 December 2026, and Quarry Studio 0.1.1 on 4 December. TablePlus limits and price from <a href="https://tableplus.com/pricing">tableplus.com/pricing</a>. DataGrip's non-commercial licence from the <a href="https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/">JetBrains announcement</a>. Prices change, so check the vendor before you buy.</sub>
+<sub>Download sizes measured from each vendor's latest Apple silicon installer on 3 December 2026, and Quarry Studio 0.2.0 on 5 December. TablePlus limits and price from <a href="https://tableplus.com/pricing">tableplus.com/pricing</a>. DataGrip's non-commercial licence from the <a href="https://blog.jetbrains.com/datagrip/2025/10/01/datagrip-is-now-free-for-non-commercial-use/">JetBrains announcement</a>. Prices change, so check the vendor before you buy.</sub>
 
 The other three support far more databases and run on Windows and Linux. Quarry Studio has no data import yet, and it only runs on Macs with Apple silicon.
 
